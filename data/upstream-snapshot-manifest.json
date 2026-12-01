@@ -390,8 +390,8 @@
       "localPath": "references/upstream/chainstation-web-audit/SNAPSHOT.json",
       "contentRole": "upstream-reference",
       "localPathSourceRef": "chainstation-web-pinned-snapshot",
-      "localSha256": "6033b39bbb37c93ce8ebad3f6fa58c783b823918b33983cc9b41ebe88da65dcd",
-      "localBytes": 8159,
+      "localSha256": "93888bc71552d43f81d1ccaad3473450a3d5331df3b9edbad5940d9b10efd0ef",
+      "localBytes": 8835,
       "localHistory": {
         "commit": null,
         "evidence": "Created by this deliberate snapshot acquisition; local history is not upstream revision evidence."

@@ -1890,7 +1890,7 @@
         "generated"
       ],
       "sizeBytes": 104930,
-      "sha256": "0bc62089ca1a2d41ff063859f4d8b3d22e78fbd4256440a91f699756d11abc0d",
+      "sha256": "c86b17f2dfc6de5be86e98b84deeefaaf308325295cad8342189af3fe96aa5ae",
       "agentRoutes": [
         "use-agent-context-packs"
       ],
@@ -2069,8 +2069,8 @@
       "statuses": [
         "curated"
       ],
-      "sizeBytes": 18690,
-      "sha256": "c5dff2cfbaadac5693aacf308a057f98df351bd69ba1dee1e267b3640fa7d4e0",
+      "sizeBytes": 18859,
+      "sha256": "67a14fed1110349717e13879db2d2f79bd2702b160e21262a09705e68d8a812f",
       "agentRoutes": [
         "trace-chainstation-implementation"
       ],
@@ -6633,7 +6633,7 @@
         "curated"
       ],
       "sizeBytes": 25615,
-      "sha256": "bef0251b084d367e881f4163e8fcc68e1c208c8c675f87fc47ea4f1569b8af02",
+      "sha256": "588ea48007a324c5b6a0382e84b6cbf12a98942b55cf58a1b2b6eb610a8a4064",
       "agentRoutes": [
         "check-source-provenance",
         "review-upstream-snapshot-provenance",
@@ -7142,8 +7142,8 @@
         "curated",
         "doc"
       ],
-      "sizeBytes": 6989,
-      "sha256": "b426c4702b4a9fc141be6baee78a2142568e02d9b8745339b201aa7e9a6f5539",
+      "sizeBytes": 7286,
+      "sha256": "4b9e751ff8a91cc517272833e0b8cefb5b74c37280aba2b8af4e5c21f57496ef",
       "agentRoutes": [
         "trace-chainstation-implementation"
       ],

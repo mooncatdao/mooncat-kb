@@ -15,7 +15,7 @@ Next route/app shell
   -> local MoonCat trait lookup (rescueOrder or catId)
   -> detail page / grid
        -> ChainStation API helpers and application route adapters
-       -> image and VOX gateway URLs
+       -> image URLs and the VOX asset helper
        -> wallet, RPC, configured contract-action helpers
        -> Firebase/session configuration where needed
 ```
@@ -30,7 +30,7 @@ The pinned application declares Next.js 16.4.5 and React and React DOM 19.3.1. T
 
 `lib/getMoonCatData.ts` reads the checked-in `lib/mooncat_traits.json` and matches a rescue order or lowercased Cat ID. The MoonCat detail route repeats route-input normalization and passes the matched rescue order to `lib/getMoonCatDetails.ts`. The helper fetches `${API2_SERVER_ROOT}/mooncat/traits/${rescueOrder}` with one-hour revalidation. The configured root is `https://api.mooncatrescue.com`. It reads a top-level payload with nested owner, rescuer, and name fields, normalizes addresses, trims string names, and derives `nameType` and `isAcclimated`.
 
-`generateMetadata` uses `details.name.value` when `nameType` is `yes` and reads `hueName` and `pale` for the coat description when details are available. It builds image URLs using the configured API root. The detail route also loads Sequence listing data, but the audit does not index that helper's internals.
+`generateMetadata` uses `details.name.value` when `nameType` is `yes` and reads `hueName` and `pale` for the coat description when details are available. It builds metadata image URLs using the configured API root. The detail route also loads Sequence listing data, but the audit does not index that helper's internals.
 
 This is mixed local and runtime evidence: the trait input is checked-in application data, while details, ownership, images, and listings depend on services or external state. The audit does not make a current trait, name, owner, image, listing, or API-availability claim.
 
@@ -40,7 +40,7 @@ This is mixed local and runtime evidence: the trait input is checked-in applicat
 
 ### Wallet, ownership, and contract-facing code
 
-`lib/wagmi-config.ts`, `lib/publicClient.ts`, `lib/tokens.tsx`, and `lib/useOwnedTokens.ts` show configured wallet/RPC clients, token formatting, and owner-profile consumption. `lib/onchainActions.ts` defines atomic-batch states, serializable storage prechecks, an action invalidation marker, and predicates for failure, completion, and queue retention. The action processor implementation is outside the reviewed files. `app/api/siwe-verify/route.ts` and `lib/firebase.ts` show a session-verification and Firebase-admin boundary.
+`lib/wagmi-config.ts`, `lib/publicClient.ts`, `lib/tokens.tsx`, and `lib/useOwnedTokens.ts` show configured wallet/RPC clients, token formatting, and owner-profile consumption. `lib/onchainActions.ts` defines atomic-batch states, serializable storage prechecks, an action invalidation marker, and predicates for failure, completion, and queue retention. The reviewed files contain no action processor or queue implementation. At this pin, `lib/onchainActions.ts` does not export `useContractActionProcessor`. `app/api/siwe-verify/route.ts` and `lib/firebase.ts` show a session-verification and Firebase-admin boundary.
 
 Configured addresses, RPCs, or ABIs in these files are source/configuration evidence only. They do not demonstrate a connected wallet, successful signature, transaction, authenticated session, current owner, valid endpoint, or live contract result.
 
@@ -50,9 +50,9 @@ Configured addresses, RPCs, or ABIs in these files are source/configuration evid
 
 ### Build and deployment boundaries
 
-`package.json`, Next/TypeScript settings, Firebase/App Hosting files, `.gitlab-ci.yml`, and `firebase_deploy.sh` establish intended local commands and CI/deployment configuration at the pinned revision. The package declares ESLint 9.39.5 and runs `eslint app components lib` for linting. GitLab's lint and build jobs invoke `npm run lint` and `npm run build`, with rules that include changes to package and job-specific configuration files. `apphosting.yaml` declares `NEXT_PUBLIC_GA_PROPERTY` for build and runtime.
+`package.json`, Next/TypeScript settings, Firebase/App Hosting files, `.gitlab-ci.yml`, and `firebase_deploy.sh` establish intended local commands and CI/deployment configuration at the pinned revision. The package declares ESLint 9.39.5 and a `lint` script of `eslint app components lib`. GitLab's lint and build jobs invoke `npm run lint` and `npm run build`, with rules that include changes to package and job-specific configuration files. The lint rule checks that the branch differs from the default branch, and the build rule checks for `staging`. `apphosting.yaml` declares `NEXT_PUBLIC_GA_PROPERTY` for build and runtime.
 
-No deployment, secret, CI result, or current hosting state was queried. Conventional tracked test paths were not observed by the bounded tree search recorded in `SNAPSHOT.json`; that is not proof that the project has no tests.
+No deployment, secret, CI result, or current hosting state was queried. The bounded tree search recorded in `SNAPSHOT.json` found four tracked paths under `tests/` at the pinned commit. None of the paths are in the 28 copied evidence files. The audit ran no tests and queried no test results or CI state.
 
 ## ADR and source boundaries
 
