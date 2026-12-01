@@ -7,7 +7,7 @@
       "command": "python scripts/validate-kb-manifest-exclusions.py",
       "required": true,
       "exitStatus": 0,
-      "outputSummary": ".... ---------------------------------------------------------------------- Ran 4 tests in 0.020s OK"
+      "outputSummary": ".... ---------------------------------------------------------------------- Ran 4 tests in 0.021s OK"
     },
     {
       "command": "python scripts/generate-agent-context-packs.py --check",
@@ -145,7 +145,7 @@
       "command": "python scripts/validate-adr-snapshot-inventory.py",
       "required": true,
       "exitStatus": 0,
-      "outputSummary": "......... ---------------------------------------------------------------------- Ran 9 tests in 0.165s OK"
+      "outputSummary": "......... ---------------------------------------------------------------------- Ran 9 tests in 0.156s OK"
     },
     {
       "command": "python scripts/validate-chainstation-surfaces.py",
@@ -169,7 +169,7 @@
       "command": "python scripts/validate-kb-manifest.py",
       "required": true,
       "exitStatus": 0,
-      "outputSummary": "OK: 310 maintained files, 79 explicit exclusions, 154 generated artifacts with provenance ownership; hashes, routes, and commands validated"
+      "outputSummary": "OK: 310 maintained files, 78 explicit exclusions, 154 generated artifacts with provenance ownership; hashes, routes, and commands validated"
     }
   ],
   "counts": {
@@ -181,7 +181,7 @@
     "warningCount": 0,
     "errorCount": 0,
     "manifestMaintainedFileCount": 310,
-    "manifestExcludedFileCount": 79
+    "manifestExcludedFileCount": 78
   },
   "duplicateIdChecks": {
     "collections": {
