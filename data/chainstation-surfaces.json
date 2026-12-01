@@ -81,7 +81,7 @@
     {
       "id": "chainstation-mooncat-detail-api-flow",
       "category": "api-client-and-route",
-      "purpose": "Build a MoonCat detail page from local trait lookup plus API-backed details, owner resolution, image URLs, and optional marketplace listing data.",
+      "purpose": "Build a MoonCat detail page from local trait lookup plus API-backed details, owner resolution, metadata image URLs, and optional marketplace listing data.",
       "evidenceSnapshotPaths": ["app/(main)/mooncats/[id]/page.tsx", "lib/getMoonCatDetails.ts", "lib/getMoonCatOwner.ts", "lib/util.ts"],
       "symbolsRoutesOrConfigKeys": ["/mooncats/[id]", "generateMetadata", "getMoonCatDetails", "getMoonCatOwner", "API2_SERVER_ROOT", "/mooncat/traits/${rescueOrder}"],
       "inputs": ["route id", "rescue order", "local trait record", "top-level traits response with nested owner, rescuer, and name fields"],
@@ -121,7 +121,7 @@
       "evidenceSnapshotPaths": ["app/api/mooncat-listings/route.ts", "app/api/mooncats/route.ts", "app/api/nftx-price/[id]/route.ts", "lib/util.ts"],
       "symbolsRoutesOrConfigKeys": ["/api/mooncat-listings", "/api/mooncats", "/api/nftx-price/[id]", "API2_SERVER_ROOT", "maxSellAmount"],
       "inputs": ["query parameters", "POST filter body", "route id", "requested NFTX vault-token amount passed to the firm-quote helper as a string"],
-      "outputs": ["JSON response", "HTTP error response", "indicative NFTX price with WETH set from maxSellAmount", "firm-quote provider JSON returned without a local minBuyAmount rejection"],
+      "outputs": ["JSON response", "HTTP error response", "indicative NFTX price with WETH set from maxSellAmount", "firm-quote helper's result returned without a local minBuyAmount rejection"],
       "dependencies": ["https://api.mooncatrescue.com", "lib/nftxUtils.ts", "lib/zeroxPrice.ts"],
       "dataStatus": "api-derived-at-runtime",
       "executionRole": "runtime",
@@ -166,7 +166,7 @@
       "relatedKbFiles": ["data/contracts.json", "data/contract-surfaces.json", "data/identifier-conventions.json"],
       "implementationStatus": "Observed in the reviewed source at pinned commit 527e7551d3a79faa25d40b62f3594e98ac699563; configured clients and action model types do not establish successful transactions, contract state, or active RPC endpoints.",
       "confidence": "high",
-      "limitations": ["No chain or RPC call was performed.", "The action processor implementation is outside the reviewed files.", "The compact audit does not provide a universal ABI or contract capability inventory."]
+      "limitations": ["No chain or RPC call was performed.", "The reviewed files contain no action processor or queue implementation. At this pin, lib/onchainActions.ts does not export useContractActionProcessor.", "The compact audit does not provide a universal ABI or contract capability inventory."]
     },
     {
       "id": "chainstation-rendering-static-and-vox-assets",
@@ -207,7 +207,7 @@
     {
       "id": "chainstation-build-and-validation-configuration",
       "category": "build-deployment-and-validation",
-      "purpose": "Record the observed package scripts, TypeScript/Next configuration, CI lint/build/typecheck stages, and bounded absence of conventional tracked test paths.",
+      "purpose": "Record the observed package scripts, TypeScript/Next configuration, CI lint/build/typecheck stages, and four tracked paths under tests/ found by the bounded search of the pinned tree.",
       "evidenceSnapshotPaths": ["package.json", "next.config.js", "tsconfig.json", ".gitlab-ci.yml"],
       "symbolsRoutesOrConfigKeys": ["npm run dev", "npm run build", "npm run lint", "npm run typegen", "next-lint", "next-build", "typescript-lint"],
       "inputs": ["Node.js 24", "package-lock.json", "source, package, and job-specific configuration changes"],
@@ -220,7 +220,7 @@
       "relatedKbFiles": ["docs/kb-integrity.md"],
       "implementationStatus": "Observed in the reviewed source at pinned commit 527e7551d3a79faa25d40b62f3594e98ac699563; declared commands and CI rules do not establish that checks passed or that a production build was produced.",
       "confidence": "medium",
-      "limitations": ["No dependency installation or upstream build was run for this audit.", "No conventional tracked test path was observed, but that does not prove absence of all testing."]
+      "limitations": ["No dependency installation or upstream build was run for this audit.", "The four tracked paths under tests/ are outside the 28 copied evidence files. The audit ran no tests and queried no test results or CI state."]
     }
   ],
   "limitations": [

@@ -7,7 +7,7 @@
       "command": "python scripts/validate-kb-manifest-exclusions.py",
       "required": true,
       "exitStatus": 0,
-      "outputSummary": ".... ---------------------------------------------------------------------- Ran 4 tests in 0.021s OK"
+      "outputSummary": ".... ---------------------------------------------------------------------- Ran 4 tests in 0.020s OK"
     },
     {
       "command": "python scripts/generate-agent-context-packs.py --check",
@@ -145,7 +145,7 @@
       "command": "python scripts/validate-adr-snapshot-inventory.py",
       "required": true,
       "exitStatus": 0,
-      "outputSummary": "......... ---------------------------------------------------------------------- Ran 9 tests in 0.156s OK"
+      "outputSummary": "......... ---------------------------------------------------------------------- Ran 9 tests in 0.150s OK"
     },
     {
       "command": "python scripts/validate-chainstation-surfaces.py",

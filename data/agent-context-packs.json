@@ -1395,15 +1395,15 @@
       ],
       "sizeMetrics": {
         "fileCount": 3,
-        "estimatedByteCount": 62964,
+        "estimatedByteCount": 63430,
         "files": [
           {
             "path": "data/chainstation-surfaces.json",
-            "bytes": 18690
+            "bytes": 18859
           },
           {
             "path": "docs/chainstation-surfaces.md",
-            "bytes": 6989
+            "bytes": 7286
           },
           {
             "path": "data/identifier-conventions.json",
@@ -1482,15 +1482,15 @@
       ],
       "sizeMetrics": {
         "fileCount": 4,
-        "estimatedByteCount": 57728,
+        "estimatedByteCount": 58194,
         "files": [
           {
             "path": "data/chainstation-surfaces.json",
-            "bytes": 18690
+            "bytes": 18859
           },
           {
             "path": "docs/chainstation-surfaces.md",
-            "bytes": 6989
+            "bytes": 7286
           },
           {
             "path": "data/architecture-decisions.json",
@@ -1568,15 +1568,15 @@
       ],
       "sizeMetrics": {
         "fileCount": 4,
-        "estimatedByteCount": 89708,
+        "estimatedByteCount": 90174,
         "files": [
           {
             "path": "data/chainstation-surfaces.json",
-            "bytes": 18690
+            "bytes": 18859
           },
           {
             "path": "docs/chainstation-surfaces.md",
-            "bytes": 6989
+            "bytes": 7286
           },
           {
             "path": "data/contracts.json",
@@ -1655,15 +1655,15 @@
       ],
       "sizeMetrics": {
         "fileCount": 4,
-        "estimatedByteCount": 57225,
+        "estimatedByteCount": 57691,
         "files": [
           {
             "path": "data/chainstation-surfaces.json",
-            "bytes": 18690
+            "bytes": 18859
           },
           {
             "path": "docs/chainstation-surfaces.md",
-            "bytes": 6989
+            "bytes": 7286
           },
           {
             "path": "data/upstream-snapshot-manifest.json",

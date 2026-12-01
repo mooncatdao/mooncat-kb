@@ -13,7 +13,8 @@
     "git ls-remote --symref https://gitlab.com/mooncatrescue/chainstation-web.git HEAD refs/heads/master",
     "git init --bare /home/agentdev/.orca/bots/mooncat-kb-scout/scratch/dao39/cs.git",
     "git -C /home/agentdev/.orca/bots/mooncat-kb-scout/scratch/dao39/cs.git fetch --depth=1 https://gitlab.com/mooncatrescue/chainstation-web.git 527e7551d3a79faa25d40b62f3594e98ac699563",
-    "git -C /home/agentdev/.orca/bots/mooncat-kb-scout/scratch/dao39/cs.git show -s --format='%H%n%cI%n%s' FETCH_HEAD"
+    "git -C /home/agentdev/.orca/bots/mooncat-kb-scout/scratch/dao39/cs.git show -s --format='%H%n%cI%n%s' FETCH_HEAD",
+    "git -C /home/agentdev/.orca/bots/mooncat-kb-scout/scratch/dao40/cs.git ls-tree -r --name-only FETCH_HEAD | rg '(^|/)(test|tests|__tests__)(/|$)|\\.(test|spec)\\.[cm]?[jt]sx?$'"
   ],
   "copyBoundary": "The evidence directory contains exact whole-file copies of 28 reviewed source/configuration files at the resolved commit. It excludes the full repository, dependency directories, build output, caches, secrets, and large generated MoonCat data tables.",
   "license": {
@@ -22,9 +23,15 @@
     "evidence": "package.json at the resolved commit declares AGPL-3.0. The upstream tree search found no separate license file."
   },
   "testEvidence": {
-    "status": "no-conventional-tracked-test-paths-observed",
-    "method": "The resolved tree was searched for test, tests, __tests__, and conventional .test/.spec TypeScript or JavaScript paths.",
-    "limitation": "This does not prove the repository has no tests, external CI checks, or runtime validation beyond the reviewed paths."
+    "status": "tracked-test-paths-observed",
+    "method": "Searched the resolved tree for paths named test, tests, or __tests__, or files with conventional .test/.spec TypeScript or JavaScript names, using: git -C /home/agentdev/.orca/bots/mooncat-kb-scout/scratch/dao40/cs.git ls-tree -r --name-only FETCH_HEAD | rg '(^|/)(test|tests|__tests__)(/|$)|\\.(test|spec)\\.[cm]?[jt]sx?$'",
+    "observedPaths": [
+      "tests/acclimation-ui.test.cjs",
+      "tests/acclimation.test.cjs",
+      "tests/action-query-keys.test.cjs",
+      "tests/atomicBatch.types.ts"
+    ],
+    "limitation": "This path listing does not establish whether tests run in CI, pass, or cover any behavior. The listed paths are outside the 28 copied evidence files. The bounded search does not establish what other test or validation infrastructure exists."
   },
   "inventory": [
     {"path":".gitlab-ci.yml","sourcePath":".gitlab-ci.yml","sha256":"ea39bd328e9d3cbf20ba503e58e0a802c2855b6414bf4fbebccea8a9292d2bd2","bytes":2263,"lineStart":1,"lineEnd":84,"copyStatus":"exact-copy"},
