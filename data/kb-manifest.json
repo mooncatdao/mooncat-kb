@@ -1517,7 +1517,7 @@
   },
   "coverage": {
     "maintainedFileCount": 310,
-    "excludedFileCount": 79,
+    "excludedFileCount": 78,
     "unclassifiedMaintainedFileCount": 0
   },
   "entries": [
@@ -9485,10 +9485,6 @@
     }
   ],
   "excludedFiles": [
-    {
-      "path": ".git",
-      "reason": "local-hidden-workflow-artifact"
-    },
     {
       "path": ".gitattributes",
       "reason": "local-hidden-workflow-artifact"
