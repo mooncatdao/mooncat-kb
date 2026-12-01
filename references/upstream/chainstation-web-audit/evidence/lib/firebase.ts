@@ -2,7 +2,7 @@ import { getApps, initializeApp } from 'firebase-admin/app'
 import { getFirestore } from 'firebase-admin/firestore'
 import { createSiweMessage, SiweMessage, validateSiweMessage } from 'viem/siwe'
 import { mainnetClient } from 'lib/publicClient'
-import { MomentFilterSettings, MoonCatFilterSettings } from 'lib/types'
+import type { MomentFilterSettings, MoonCatFilterSettings } from 'lib/types'
 import { TREASURES_COLLECTION, USER_SESSION_COLLECTION } from 'lib/util'
 
 // Use the Firebase Admin SDK to access Firestore.

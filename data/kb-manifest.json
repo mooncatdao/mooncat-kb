@@ -1516,7 +1516,7 @@
     "boundary": "Coverage records checked-in evidence and deterministic ownership; it does not resolve missing upstream facts or establish live/current state."
   },
   "coverage": {
-    "maintainedFileCount": 311,
+    "maintainedFileCount": 310,
     "excludedFileCount": 79,
     "unclassifiedMaintainedFileCount": 0
   },
@@ -1890,7 +1890,7 @@
         "generated"
       ],
       "sizeBytes": 104930,
-      "sha256": "815580d35b19fb0dbe2390ddadda1cd50a7d2614262afd8bff1ee71aba4641b5",
+      "sha256": "0bc62089ca1a2d41ff063859f4d8b3d22e78fbd4256440a91f699756d11abc0d",
       "agentRoutes": [
         "use-agent-context-packs"
       ],
@@ -2069,8 +2069,8 @@
       "statuses": [
         "curated"
       ],
-      "sizeBytes": 17352,
-      "sha256": "d52bd4ef2ee556556a75fbbf6870766cc7450cad484738b3d54ead265dbaa77c",
+      "sizeBytes": 18690,
+      "sha256": "c5dff2cfbaadac5693aacf308a057f98df351bd69ba1dee1e267b3640fa7d4e0",
       "agentRoutes": [
         "trace-chainstation-implementation"
       ],
@@ -2567,7 +2567,7 @@
         "curated"
       ],
       "sizeBytes": 57971,
-      "sha256": "5a52453cf70a8b7c504c46b4ca2190c6a317ee0be083ece31ef82d420e6c3b2c",
+      "sha256": "67b13e05a05090762a99acacd2e09ec88aba0ae32c13bc2a89cd14bf2f8f0334",
       "agentRoutes": [
         "check-source-provenance",
         "review-factual-retrieval-benchmark",
@@ -6466,7 +6466,7 @@
         "curated"
       ],
       "sizeBytes": 70632,
-      "sha256": "d97c5c14d0038ab54051e23f1ccc4fb79976a834c75263df1312263065ed628d",
+      "sha256": "1349a41e8ceadb482d06155f1dc274c82b7b1d677b273518ef640401758c9ae6",
       "agentRoutes": [
         "call-api-endpoints",
         "check-source-provenance",
@@ -6632,8 +6632,8 @@
       "statuses": [
         "curated"
       ],
-      "sizeBytes": 25600,
-      "sha256": "49a3276d96c7da5862cf6b628bf0aee3b32628e64c6c9fc2faa4766d93e200b9",
+      "sizeBytes": 25615,
+      "sha256": "bef0251b084d367e881f4163e8fcc68e1c208c8c675f87fc47ea4f1569b8af02",
       "agentRoutes": [
         "check-source-provenance",
         "review-upstream-snapshot-provenance",
@@ -7142,8 +7142,8 @@
         "curated",
         "doc"
       ],
-      "sizeBytes": 5595,
-      "sha256": "152654844a544403398674f478eb5fb0451a6837a64c94e82255f6bc2e122ee9",
+      "sizeBytes": 6989,
+      "sha256": "b426c4702b4a9fc141be6baee78a2142568e02d9b8745339b201aa7e9a6f5539",
       "agentRoutes": [
         "trace-chainstation-implementation"
       ],
@@ -8493,29 +8493,6 @@
       "directAgentLoadRecommended": false
     },
     {
-      "path": "result.md",
-      "fileRole": "project-metadata",
-      "topics": [
-        "repository",
-        "workflow"
-      ],
-      "curationMode": "local-policy",
-      "statuses": [
-        "curated",
-        "doc"
-      ],
-      "sizeBytes": 2973,
-      "sha256": "79ae42b417ff674197f4bd5350ba32f7904c7ec69a9be1263534d46305b936ef",
-      "agentRoutes": [],
-      "taskRecipes": [],
-      "generatorCommand": null,
-      "checkCommand": null,
-      "validatorCommands": [],
-      "provenancePath": null,
-      "sourceBackedStatus": "not-applicable",
-      "directAgentLoadRecommended": false
-    },
-    {
       "path": "scripts/audit-kb.py",
       "fileRole": "validator",
       "topics": [
@@ -9509,6 +9486,10 @@
   ],
   "excludedFiles": [
     {
+      "path": ".git",
+      "reason": "local-hidden-workflow-artifact"
+    },
+    {
       "path": ".gitattributes",
       "reason": "local-hidden-workflow-artifact"
     },
@@ -9519,10 +9500,6 @@
     {
       "path": ".gitignore",
       "reason": "local-hidden-workflow-artifact"
-    },
-    {
-      "path": "codex-handoff.md",
-      "reason": "local-agent-session-handoff"
     },
     {
       "path": "data/kb-audit-report.json",

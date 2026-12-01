@@ -15,6 +15,18 @@ const dataElement = document.getElementById('mooncat-data')
 if (dataElement == null) throw new Error('Failed to find mount point')
 const pose = dataElement.dataset.pose ?? 'standing'
 const facing = dataElement.dataset.facing ?? 'left'
+const hue = dataElement.dataset.hue
+
+function getCameraZoom() {
+  const values = new URLSearchParams(window.location.search).getAll('zoom')
+  if (values.length != 1 || values[0].trim() == '') return undefined
+
+  const value = Number(values[0])
+  if (!Number.isFinite(value)) return undefined
+  return Math.min(2, Math.max(0.5, value))
+}
+
+const cameraZoom = getCameraZoom()
 
 const voxDataString = atob(dataElement.dataset.vox ?? '')
 const voxData = new Uint8Array(voxDataString.length)
@@ -39,6 +51,38 @@ function getPoseLayer(pose) {
     default:
       return 'Posture2'
   }
+}
+
+function convertVertexColorsToLinear(mesh) {
+  const colorAttribute = mesh.geometry.getAttribute('color')
+  if (colorAttribute == null) throw new Error('VOX mesh is missing vertex colors')
+
+  const color = new THREE.Color()
+  for (let i = 0; i < colorAttribute.count; i++) {
+    color.fromBufferAttribute(colorAttribute, i).convertSRGBToLinear()
+    colorAttribute.setXYZ(i, color.r, color.g, color.b)
+  }
+  colorAttribute.needsUpdate = true
+}
+
+function frameCameraToMesh(camera, controls, mesh, facing, zoom) {
+  mesh.updateMatrixWorld(true)
+  const bounds = new THREE.Box3().setFromObject(mesh)
+  const center = bounds.getCenter(new THREE.Vector3())
+  const radius = bounds.getBoundingSphere(new THREE.Sphere()).radius
+  const verticalHalfFov = THREE.MathUtils.degToRad(camera.fov / 2)
+  const horizontalHalfFov = Math.atan(Math.tan(verticalHalfFov) * camera.aspect)
+  const halfFov = Math.min(verticalHalfFov, horizontalHalfFov)
+  const distance = radius / Math.sin(halfFov)
+  const cameraDirection = new THREE.Vector3(facing == 'right' ? -50 : 50, 25, 50).normalize()
+
+  const framedDistance = distance / zoom
+  controls.minDistance = Math.min(controls.minDistance, framedDistance)
+  controls.maxDistance = Math.max(controls.maxDistance, framedDistance)
+
+  camera.position.copy(center).addScaledVector(cameraDirection, framedDistance)
+  controls.target.copy(center)
+  controls.update()
 }
 
 function onWindowResize() {
@@ -85,6 +129,7 @@ chunk.palette = layers[0].child.models[0].chunk.palette
 
 // Convert VOX layer to ThreeJS mesh
 const mesh = new VOXMesh(chunk)
+convertVertexColorsToLinear(mesh)
 mesh.scale.setScalar(SCALE_FACTOR)
 if (targetLayer.frames[0]._r) {
   // This layer has a tranformation applied to it
@@ -96,7 +141,7 @@ scene.add(mesh)
 // Renderer
 const renderer = new THREE.WebGLRenderer({ antialias: true })
 renderer.setPixelRatio(window.devicePixelRatio)
-renderer.setClearColor(0x111111)
+renderer.setClearColor(hue === 'black' ? 0x222222 : 0x111111)
 renderer.setSize(window.innerWidth, window.innerHeight)
 renderer.setAnimationLoop(() => {
   controls.update()
@@ -114,6 +159,7 @@ if (window) {
 const controls = new OrbitControls(camera, renderer.domElement)
 controls.minDistance = 0.05
 controls.maxDistance = 0.5
+if (Number.isFinite(cameraZoom) && cameraZoom > 0) frameCameraToMesh(camera, controls, mesh, facing, cameraZoom)
 
 window.addEventListener('resize', onWindowResize)
 console.debug('Setup done')

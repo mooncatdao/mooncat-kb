@@ -390,8 +390,8 @@
       "localPath": "references/upstream/chainstation-web-audit/SNAPSHOT.json",
       "contentRole": "upstream-reference",
       "localPathSourceRef": "chainstation-web-pinned-snapshot",
-      "localSha256": "1e2b6a7794bc012dd30c4c36ffa653e02a36b922ce57e36ef8ff56c863f223f1",
-      "localBytes": 7839,
+      "localSha256": "6033b39bbb37c93ce8ebad3f6fa58c783b823918b33983cc9b41ebe88da65dcd",
+      "localBytes": 8159,
       "localHistory": {
         "commit": null,
         "evidence": "Created by this deliberate snapshot acquisition; local history is not upstream revision evidence."
@@ -402,14 +402,14 @@
         "path": "selected application, configuration, API, wallet, rendering, and deployment files",
         "revisionEvidence": {
           "status": "pinned-archive-review",
-          "value": "5df03ab465d46f59f3e4d4a05e4e85fc90abdc0a",
-          "evidence": "git ls-remote resolved HEAD to master at this commit, then a depth-1 master clone reported the same HEAD before selected files were copied."
+          "value": "527e7551d3a79faa25d40b62f3594e98ac699563",
+          "evidence": "git ls-remote advertised HEAD and master at the pinned commit, and a depth-1 fetch of that commit returned the matching FETCH_HEAD."
         }
       },
       "retrievalOrVerification": {
         "status": "derived-from-pinned-review",
-        "date": "2026-07-17",
-        "evidence": "SNAPSHOT.json records branch resolution, clone commands, commit, license observation, and the inventory of 28 exact copies."
+        "date": "2026-12-01",
+        "evidence": "SNAPSHOT.json records branch resolution, the exact-commit fetch commands, the license observation, and the inventory of 28 exact copies."
       },
       "copyStatus": "exact-copy",
       "snapshotInventory": {
@@ -425,7 +425,7 @@
       "license": {
         "status": "observed-in-package-metadata",
         "value": "AGPL-3.0",
-        "evidence": "The exact copied package.json declares AGPL-3.0; no separate upstream license-file review is claimed."
+        "evidence": "package.json at the resolved commit declares AGPL-3.0. The upstream tree search found no separate license file."
       },
       "provenanceConfidence": "high",
       "freshnessStatus": "pinned-revision",

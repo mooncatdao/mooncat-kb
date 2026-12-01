@@ -14,22 +14,31 @@ next-lint:
   stage: build
   image: node:24
   script:
-    - npx next lint
+    - npm run lint
   rules:
     # This ensures that this job won't run on the default branch (as that would be duplication of effort)
     - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH
-      changes:
-        - '**/*.{ts,tsx}' # Only needed if source files changed
+      changes: # Only needed if source files changed
+        - '**/*.{ts,tsx}'
+        - package.json
+        - package-lock.json
+        - eslint.config.mjs
+        - .gitlab-ci.yml
 
 next-build:
   stage: build
   image: node:24
   script:
-    - npx next build
+    - npm run build
   rules:
     - if: $CI_COMMIT_BRANCH == "staging" # Only trigger this job on the "staging" branch
-      changes:
-        - '**/*.{ts,tsx}' # Only needed if source files changed
+      changes: # Only needed if source files changed
+        - '**/*.{ts,tsx}'
+        - package.json
+        - package-lock.json
+        - next.config.js
+        - tsconfig.json
+        - .gitlab-ci.yml
 
 typescript-lint:
   stage: build
@@ -39,8 +48,12 @@ typescript-lint:
   rules:
     # This ensures that this job won't run on the default branch (as that would be duplication of effort)
     - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH
-      changes:
-        - '**/*.{ts,tsx}' # Only needed if source files changed
+      changes: # Only needed if source files changed
+        - '**/*.{ts,tsx}'
+        - package.json
+        - package-lock.json
+        - tsconfig.json
+        - .gitlab-ci.yml
 
 login-firebase:
   stage: deploy

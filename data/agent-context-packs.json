@@ -1072,11 +1072,11 @@
       ],
       "sizeMetrics": {
         "fileCount": 4,
-        "estimatedByteCount": 160134,
+        "estimatedByteCount": 160149,
         "files": [
           {
             "path": "data/upstream-snapshot-manifest.json",
-            "bytes": 25600
+            "bytes": 25615
           },
           {
             "path": "docs/upstream-snapshots.md",
@@ -1395,15 +1395,15 @@
       ],
       "sizeMetrics": {
         "fileCount": 3,
-        "estimatedByteCount": 60232,
+        "estimatedByteCount": 62964,
         "files": [
           {
             "path": "data/chainstation-surfaces.json",
-            "bytes": 17352
+            "bytes": 18690
           },
           {
             "path": "docs/chainstation-surfaces.md",
-            "bytes": 5595
+            "bytes": 6989
           },
           {
             "path": "data/identifier-conventions.json",
@@ -1482,15 +1482,15 @@
       ],
       "sizeMetrics": {
         "fileCount": 4,
-        "estimatedByteCount": 54996,
+        "estimatedByteCount": 57728,
         "files": [
           {
             "path": "data/chainstation-surfaces.json",
-            "bytes": 17352
+            "bytes": 18690
           },
           {
             "path": "docs/chainstation-surfaces.md",
-            "bytes": 5595
+            "bytes": 6989
           },
           {
             "path": "data/architecture-decisions.json",
@@ -1568,15 +1568,15 @@
       ],
       "sizeMetrics": {
         "fileCount": 4,
-        "estimatedByteCount": 86976,
+        "estimatedByteCount": 89708,
         "files": [
           {
             "path": "data/chainstation-surfaces.json",
-            "bytes": 17352
+            "bytes": 18690
           },
           {
             "path": "docs/chainstation-surfaces.md",
-            "bytes": 5595
+            "bytes": 6989
           },
           {
             "path": "data/contracts.json",
@@ -1655,19 +1655,19 @@
       ],
       "sizeMetrics": {
         "fileCount": 4,
-        "estimatedByteCount": 54478,
+        "estimatedByteCount": 57225,
         "files": [
           {
             "path": "data/chainstation-surfaces.json",
-            "bytes": 17352
+            "bytes": 18690
           },
           {
             "path": "docs/chainstation-surfaces.md",
-            "bytes": 5595
+            "bytes": 6989
           },
           {
             "path": "data/upstream-snapshot-manifest.json",
-            "bytes": 25600
+            "bytes": 25615
           },
           {
             "path": "docs/upstream-snapshots.md",

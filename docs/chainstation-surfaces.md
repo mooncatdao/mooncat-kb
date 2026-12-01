@@ -4,7 +4,7 @@ Machine-readable index: `data/chainstation-surfaces.json`.
 
 ## Scope and evidence method
 
-This audit reviews a compact source snapshot of MoonCatRescue ChainStation Web at commit `5df03ab465d46f59f3e4d4a05e4e85fc90abdc0a` on `master`. `references/upstream/chainstation-web-audit/SNAPSHOT.json` records the public repository, branch evidence, retrieval date and commands, commit, package-metadata license observation, and the exact hashes, sizes, source paths, and line ranges for all copied files.
+This audit reviews a compact source snapshot of MoonCatRescue ChainStation Web at commit `527e7551d3a79faa25d40b62f3594e98ac699563` on `master`. `references/upstream/chainstation-web-audit/SNAPSHOT.json` records the public repository, branch evidence, retrieval date and commands, commit, package-metadata license observation, and the exact hashes, sizes, source paths, and line ranges for all copied files.
 
 The snapshot is deliberately small. It copies selected application, configuration, API, wallet, rendering, and deployment files but excludes the complete repository, dependencies, build output, caches, environment values, secrets, full trait JSON, and unreviewed routes. Whole-file copies make each listed surface reproducible without presenting the snapshot as a vendored application.
 
@@ -22,11 +22,15 @@ Next route/app shell
 
 The map is evidence of source relationships, not a runtime trace. A helper can be present in the reviewed source while its API, RPC, gateway, contract, Firebase project, wallet, or deployment is unavailable or behaves differently now.
 
+The pinned application declares Next.js 16.4.5 and React and React DOM 19.3.1. The main layout sets `suppressHydrationWarning` on the HTML element and mounts the analytics component and visitor provider.
+
 ## High-value observed flows
 
 ### MoonCat data, detail, and image flow
 
-`lib/getMoonCatData.ts` reads the checked-in `lib/mooncat_traits.json` and matches a rescue order or lowercased Cat ID. The MoonCat detail route repeats route-input normalization, obtains API-backed details through `lib/getMoonCatDetails.ts`, and builds image URLs using the configured API root. The detail route also loads Sequence listing data, but the audit does not index that helper's internals.
+`lib/getMoonCatData.ts` reads the checked-in `lib/mooncat_traits.json` and matches a rescue order or lowercased Cat ID. The MoonCat detail route repeats route-input normalization and passes the matched rescue order to `lib/getMoonCatDetails.ts`. The helper fetches `${API2_SERVER_ROOT}/mooncat/traits/${rescueOrder}` with one-hour revalidation. The configured root is `https://api.mooncatrescue.com`. It reads a top-level payload with nested owner, rescuer, and name fields, normalizes addresses, trims string names, and derives `nameType` and `isAcclimated`.
+
+`generateMetadata` uses `details.name.value` when `nameType` is `yes` and reads `hueName` and `pale` for the coat description when details are available. It builds image URLs using the configured API root. The detail route also loads Sequence listing data, but the audit does not index that helper's internals.
 
 This is mixed local and runtime evidence: the trait input is checked-in application data, while details, ownership, images, and listings depend on services or external state. The audit does not make a current trait, name, owner, image, listing, or API-availability claim.
 
@@ -36,17 +40,19 @@ This is mixed local and runtime evidence: the trait input is checked-in applicat
 
 ### Wallet, ownership, and contract-facing code
 
-`lib/wagmi-config.ts`, `lib/publicClient.ts`, `lib/tokens.tsx`, `lib/useOwnedTokens.ts`, and `lib/onchainActions.ts` show configured wallet/RPC clients, token formatting, owner-profile consumption, and queued action handling. `app/api/siwe-verify/route.ts` and `lib/firebase.ts` show a session-verification and Firebase-admin boundary.
+`lib/wagmi-config.ts`, `lib/publicClient.ts`, `lib/tokens.tsx`, and `lib/useOwnedTokens.ts` show configured wallet/RPC clients, token formatting, and owner-profile consumption. `lib/onchainActions.ts` defines atomic-batch states, serializable storage prechecks, an action invalidation marker, and predicates for failure, completion, and queue retention. The action processor implementation is outside the reviewed files. `app/api/siwe-verify/route.ts` and `lib/firebase.ts` show a session-verification and Firebase-admin boundary.
 
 Configured addresses, RPCs, or ABIs in these files are source/configuration evidence only. They do not demonstrate a connected wallet, successful signature, transaction, authenticated session, current owner, valid endpoint, or live contract result.
 
 ### Rendering and static assets
 
-`components/MoonCatSprite.tsx` constructs an animated sprite background from an IPFS path. The plain VOX route tries a small ordered list of IPFS gateways and invokes `public/vox.js`. The viewer code is included, but its loader and all external asset responses are outside the compact evidence set. Therefore the audit can identify the source path and fallback design, not pixel-level output, gateway availability, or public-page availability.
+`components/MoonCatSprite.tsx` constructs an animated sprite background from an IPFS path. The plain VOX route calls `getIpfsFile` with the asset CID and a rescue-order `.vox` path. It passes the base64-encoded asset and the MoonCat hue to `public/vox.js`. The viewer converts vertex colors from sRGB to linear, uses a lighter background for black-hue MoonCats, and frames the mesh when given a single finite `zoom` value, clamped to 0.5–2. The IPFS helper implementation, VOX loader, and external responses are outside the copied evidence. The audit does not establish gateway order or availability, pixel-level output, or public-page availability.
 
 ### Build and deployment boundaries
 
-`package.json`, Next/TypeScript settings, Firebase/App Hosting files, `.gitlab-ci.yml`, and `firebase_deploy.sh` establish intended local commands and CI/deployment configuration at the pinned revision. No deployment, secret, CI result, or current hosting state was queried. Conventional tracked test paths were not observed by the bounded tree search recorded in `SNAPSHOT.json`; that is not proof that the project has no tests.
+`package.json`, Next/TypeScript settings, Firebase/App Hosting files, `.gitlab-ci.yml`, and `firebase_deploy.sh` establish intended local commands and CI/deployment configuration at the pinned revision. The package declares ESLint 9.39.5 and runs `eslint app components lib` for linting. GitLab's lint and build jobs invoke `npm run lint` and `npm run build`, with rules that include changes to package and job-specific configuration files. `apphosting.yaml` declares `NEXT_PUBLIC_GA_PROPERTY` for build and runtime.
+
+No deployment, secret, CI result, or current hosting state was queried. Conventional tracked test paths were not observed by the bounded tree search recorded in `SNAPSHOT.json`; that is not proof that the project has no tests.
 
 ## ADR and source boundaries
 

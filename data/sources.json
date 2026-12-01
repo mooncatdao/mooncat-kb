@@ -192,7 +192,7 @@
         "web app behavior",
         "ecosystem contract interactions"
       ],
-      "notes": "Verified GitLab repository for the ChainStation web application. A compact source audit pins master commit 5df03ab465d46f59f3e4d4a05e4e85fc90abdc0a on 2026-07-17; it does not establish current deployment or live external state."
+      "notes": "Verified GitLab repository for the ChainStation web application. A compact source audit pins master commit 527e7551d3a79faa25d40b62f3594e98ac699563 on 2026-12-01; it does not establish current deployment or live external state."
     },
     {
       "id": "chainstation-web-pinned-snapshot",
@@ -210,7 +210,7 @@
       "relatedSources": [
         "chainstation-source"
       ],
-      "notes": "Pins 28 selected exact files from ChainStation Web commit 5df03ab465d46f59f3e4d4a05e4e85fc90abdc0a, retrieved 2026-07-17. The snapshot is bounded source evidence, not a full repository copy or proof of current deployment, runtime configuration, external responses, or live state."
+      "notes": "Pins 28 selected exact files from ChainStation Web commit 527e7551d3a79faa25d40b62f3594e98ac699563, retrieved 2026-12-01. The snapshot is bounded source evidence, not a full repository copy or proof of current deployment, runtime configuration, external responses, or live state."
     },
     {
       "id": "libmooncat",

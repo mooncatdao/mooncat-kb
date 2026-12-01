@@ -1,10 +1,10 @@
+import type { JSX } from 'react'
 import {
-  isValidViewPreference,
-  Moment,
-  MomentMeta,
-  MoonCatData,
-  MoonCatFilterSettings,
-  MoonCatViewPreference,
+  type Moment,
+  type MomentMeta,
+  type MoonCatData,
+  type MoonCatFilterSettings,
+  type ViewPreferences,
 } from 'lib/types'
 import { getAccount, multicall, switchChain } from 'wagmi/actions'
 import { Address, hexToBytes, hexToString, parseAbi } from 'viem'
@@ -13,7 +13,7 @@ import { config } from './wagmi-config'
 
 export const API_SERVER_ROOT = 'https://api.mooncat.community'
 export const API2_SERVER_ROOT = 'https://api.mooncatrescue.com'
-export const IPFS_GATEWAY = 'https://ipfs.io'
+export const IPFS_GATEWAY = 'https://dget.top'
 export const SIWE_LOGIN_STATEMENT = 'Authenticating into the ChainStation web application'
 export const USER_SESSION_COLLECTION = 'user-sessions'
 export const TREASURES_COLLECTION = 'treasures'
@@ -27,12 +27,12 @@ export const FIVE_MINUTES = 60 * 5 * 1000
 export const ONE_HOUR = 60 * 60 * 1000
 export const ONE_DAY = ONE_HOUR * 24
 
-export const RESCUE_ADDRESS: Address = '0x60cd862c9C687A9dE49aecdC3A99b74A4fc54aB6'
-export const ACCLIMATOR_ADDRESS: Address = '0xc3f733ca98E0daD0386979Eb96fb1722A1A05E69'
-export const ACCESSORIES_ADDRESS: Address = '0x8d33303023723dE93b213da4EB53bE890e747C63'
-export const MOMENTS_ADDRESS: Address = '0x367721b332F4697d440EBBe6780262411Fd03409'
-export const JUMPPORT_ADDRESS: Address = '0xF4d150F3D03Fa1912aad168050694f0fA0e44532'
-export const WETH_ADDRESS: Address = '0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2'
+export const RESCUE_ADDRESS = '0x60cd862c9C687A9dE49aecdC3A99b74A4fc54aB6'
+export const ACCLIMATOR_ADDRESS = '0xc3f733ca98E0daD0386979Eb96fb1722A1A05E69'
+export const ACCESSORIES_ADDRESS = '0x8d33303023723dE93b213da4EB53bE890e747C63'
+export const MOMENTS_ADDRESS = '0x367721b332F4697d440EBBe6780262411Fd03409'
+export const JUMPPORT_ADDRESS = '0xF4d150F3D03Fa1912aad168050694f0fA0e44532'
+export const WETH_ADDRESS = '0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2'
 
 export const MOONCAT_TRAITS_ARB = '0xf00e9cF6a96dFAd869f676022F49761632A3aA2C'
 
@@ -508,7 +508,7 @@ export interface AppGlobalState {
     status: FetchStatus
     value: VerifiedAddressMeta[]
   }
-  viewPreference: MoonCatViewPreference
+  viewPreferences: ViewPreferences
   awokenMoonCats: Set<number>
 }
 
@@ -531,7 +531,7 @@ export enum AppGlobalActionType {
  */
 export interface AppGlobalViewAction {
   type: AppGlobalActionType.SET_VIEW_PREFERENCE
-  payload: AppGlobalState['viewPreference']
+  payload: ViewPreferences
 }
 
 /**
@@ -600,61 +600,6 @@ export async function switchToChain(targetChain: number): Promise<boolean> {
     return false
   }
   return true
-}
-
-export const PREFERENCE_MOONCATVIEW_KEY = 'mooncatview'
-export const PREFERENCE_MOONCATVIEWCHANGE_KEY = 'mooncatviewchange'
-export const PREFERENCE_CART_KEY = 'cart'
-export function getViewPreference(): MoonCatViewPreference {
-  if (typeof window == 'undefined') return 'accessorized'
-  const params = new URLSearchParams(window.location.search)
-
-  // Set MoonCat view style preference
-  const queryPreference = params.get('view')
-  if (queryPreference !== null && isValidViewPreference(queryPreference)) {
-    // Query parameter takes priority
-    return queryPreference as MoonCatViewPreference
-  } else {
-    // Check local storage
-    let savedPreference = localStorage.getItem(PREFERENCE_MOONCATVIEW_KEY) as MoonCatViewPreference | null
-    if (savedPreference != null) {
-      console.debug('Setting view preference:', savedPreference)
-      return savedPreference
-    } else {
-      console.debug('Setting default view preference')
-      return 'accessorized'
-    }
-  }
-}
-
-export interface EcosystemEvent {
-  label: string
-  start: string
-  end: string
-}
-/**
- * Query the API server to see if there's a MoonCatRescue-wide ecosystem party/event going on
- */
-export async function getCurrentEvent(): Promise<EcosystemEvent | null> {
-  let jsonData = null
-  try {
-    let rs = await fetch(`${API_SERVER_ROOT}/events`, { next: { revalidate: 3600 } })
-    jsonData = await rs.json()
-  } catch (err) {
-    console.error('Failed to fetch events', err)
-  }
-  if (!Array.isArray(jsonData)) {
-    console.error('Failed to fetch event data', jsonData)
-    return null
-  }
-  const now = new Date()
-  const activeEvents = jsonData.filter((e) => {
-    return new Date(e.start) < now && new Date(e.end) > now
-  })
-  if (activeEvents.length == 0) {
-    return null
-  }
-  return activeEvents[0]
 }
 
 interface MomentToken {
@@ -887,6 +832,13 @@ export function getMoonCatColorLabel(hue: number) {
   } else {
     return 'Red'
   }
+}
+
+export function getGlowRGB(catId: `0x${string}`): [number, number, number] {
+  const r = parseInt(catId.substring(6, 8), 16)
+  const g = parseInt(catId.substring(8, 10), 16)
+  const b = parseInt(catId.substring(10, 12), 16)
+  return [r, g, b]
 }
 
 interface ParsedMoonCatK {

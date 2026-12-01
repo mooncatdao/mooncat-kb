@@ -258,7 +258,7 @@ export async function getTokenMeta(contractAddress: Address, tokenId: bigint): P
   if (parsedURI.startsWith('data:')) return parseDataURI(parsedURI)
 
   // Handle links to IPFS content
-  if (parsedURI.startsWith('ipfs://')) parsedURI = `https://ipfs.io/ipfs/${parsedURI.substring(7)}`
+  if (parsedURI.startsWith('ipfs://')) parsedURI = `https://dget.top/ipfs/${parsedURI.substring(7)}`
 
   if (!parsedURI.startsWith('https://') && !parsedURI.startsWith('http://') && !parsedURI.startsWith('//')) {
     // No idea what this "URI" actually is...
@@ -334,7 +334,7 @@ export function parseTokenListMoonCats(tokens: UserListTokenMeta[]): UserListTok
 /**
  * When using the ID of the token for UI display, make sure it's formatted nicely to not overflow the grid
  */
-function trimId(str: `0x${string}`) {
+function trimId(str: `0x${string}`): string | React.ReactElement {
   const tokenNum = BigInt(str)
   if (tokenNum < 50_000) return '#' + tokenNum
   const trimmedId = trim(str)
@@ -348,7 +348,7 @@ function trimId(str: `0x${string}`) {
 /**
  * When using a string name for UI display, make sure it's formatted nicely to not overflow the grid
  */
-function trimName(str: string | undefined): React.ReactNode {
+function trimName(str: string): string | React.ReactElement {
   if (typeof str == 'string' && str.length > 80) {
     return (
       <>
@@ -363,14 +363,14 @@ function trimName(str: string | undefined): React.ReactNode {
  * Given a token's metadata, determine how it should be displayed.
  * If the token has a collection label or token name specified, use those. Otherwise, fall back to using a hex representation of the address and id values
  */
-export function tokenDisplayLabel<T extends TokenMeta>(t: T) {
+export function tokenDisplayLabel(t: TokenMeta): [string | React.ReactElement, string | React.ReactElement] {
   const collectionLabel =
     typeof t.collection.label == 'undefined' ? (
       <code title={t.collection.address}>{t.collection.address.substring(0, 10)}&hellip;</code>
     ) : (
       t.collection.label
     )
-  let tokenName: React.ReactNode
+  let tokenName: string | React.ReactElement
   if (typeof t.name == 'undefined') {
     tokenName = trimId(t.id)
   } else {

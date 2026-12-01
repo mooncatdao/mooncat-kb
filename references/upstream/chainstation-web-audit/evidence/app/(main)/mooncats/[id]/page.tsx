@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { isValidViewPreference, MoonCatData, MoonCatViewPreference } from 'lib/types'
+import { isValidViewPreference, type MoonCatData, type MoonCatViewPreference } from 'lib/types'
 import { getSequenceListings } from 'lib/sequenceData'
 import { API2_SERVER_ROOT } from 'lib/util'
 import getMoonCatDetails from 'lib/getMoonCatDetails'
@@ -26,9 +26,9 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const details = await getMoonCatDetails(moonCat.rescueOrder)
 
   let displayName = ` (${moonCat.catId})`
-  if (details !== null && details.isNamed != 'No' && details.name != null) {
-    // If the API server metadata has a name for this MoonCat, use that
-    displayName = `: ${details.name}`
+  if (details !== null && details.nameType == 'yes') {
+    // The API server metadata has a name for this MoonCat; use that
+    displayName = `: ${details.name.value}`
   } else if (moonCat.name === true) {
     // If the MoonCat's name is not a valid string, use unknown character
     displayName = ': \ufffd'
@@ -43,8 +43,8 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
     // Loading details failed; give summary data
     description = `An adorable ${ucFirst(moonCat.pattern)} ${type}, rescued in ${moonCat.rescueYear}`
   } else {
-    let coatDetail = `${ucFirst(details.hue)} ${ucFirst(moonCat.pattern)}`
-    if (!details.genesis && details.isPale) coatDetail = 'Pale ' + coatDetail
+    let coatDetail = `${ucFirst(details.hueName)} ${ucFirst(moonCat.pattern)}`
+    if (!details.genesis && details.pale) coatDetail = 'Pale ' + coatDetail
     description = `An adorable ${coatDetail} ${type}, rescued in ${moonCat.rescueYear}`
   }
 

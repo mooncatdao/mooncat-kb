@@ -1,11 +1,70 @@
-import { Abi, Address, ContractFunctionArgs, ContractFunctionName } from 'viem'
+import { Abi, Address, Hex, ContractFunctionArgs, ContractFunctionName } from 'viem'
 import { readContract, WriteContractParameters, SendTransactionParameters } from 'wagmi/actions'
-import { AttestationDraft } from './eas'
-import { config } from './wagmi-config'
-import { useContext } from 'react'
-import { ActionQueueContext } from './ActionsQueueProvider'
-import useTxStatus from './useTxStatus'
-import { usePublicClient } from 'wagmi'
+import type { AttestationDraft } from './eas'
+import type { config } from './wagmi-config'
+
+/**
+ * Persist storage expectations with a step so its validity can be checked again after a reload.
+ * A match permits execution; a mismatch permanently invalidates the action. Failed reads remain retryable.
+ *
+ * @example
+ *   precheck: {
+ *     type: 'STORAGE_EQUALS',
+ *     entries: [{
+ *       chainId: 1,
+ *       address: '0xc3f733ca98E0daD0386979Eb96fb1722A1A05E69',
+ *       slot: '0x7ee110df0624034651c6e4e551021aab19e55a24e99b6c3a8a796ac47ec78f57',
+ *       expected: '0x0000000000000000000000004593f6295ed0e161cc33030007f5d1e733833754',
+ *     }],
+ *   }
+ */
+export interface StoragePrecheck {
+  type: 'STORAGE_EQUALS'
+  entries: { chainId: number; address: Address; slot: Hex; expected: Hex }[]
+}
+
+export type StepPrecheck = StoragePrecheck | ((rc: typeof readContract) => Promise<boolean>)
+
+/**
+ * Shared configuration for ordered contract calls which must execute atomically on one account and chain.
+ */
+export interface AtomicBatchStepBase {
+  type: 'ATOMIC_BATCH'
+  label: string
+  chainId: number
+  userAddress: Address
+  calls: { label: string; to: Address; data: Hex; value?: bigint }[]
+  precheck?: StoragePrecheck
+}
+
+/**
+ * An on-chain outcome; reverted transaction timestamps record when failure was observed.
+ */
+export type AtomicBatchReceipt = { hash: Hex; timestamp: number; failed: boolean }
+
+/**
+ * An unsubmitted batch; no wallet batch identifier or confirmation receipts exist yet.
+ */
+export interface AtomicBatchStepPending extends AtomicBatchStepBase {
+  batchId?: never
+  receipts?: never
+}
+
+/**
+ * A submitted batch whose persisted identifier must be polled without resubmitting its calls.
+ */
+export interface AtomicBatchStepSubmitted extends AtomicBatchStepBase {
+  batchId: string
+  receipts?: never
+}
+
+/**
+ * A finalized atomic batch with at least one transaction receipt, including each receipt's success or failure.
+ */
+export interface AtomicBatchStepComplete extends AtomicBatchStepBase {
+  batchId: string
+  receipts: [AtomicBatchReceipt, ...AtomicBatchReceipt[]]
+}
 
 /**
  * Core parameters for a step that triggers a `writeContract` or `sendTransaction` action
@@ -29,8 +88,7 @@ export interface ContractActionStepBase<
       >
     | SendTransactionParameters<typeof config, (typeof config)['chains'][number]['id']>
   /**
-   * Optional precheck function. If provided, it will be called, passing in an instance of the readContract function.
-   * If the precheck function returns true, the step will be considered complete.
+   * Callback checks skip a step when true. Serializable storage checks invalidate the action on mismatch.
    *
    * @example
    * precheck: async (rc) => {
@@ -43,7 +101,7 @@ export interface ContractActionStepBase<
    *   return allowance >= amountNeeded
    * }
    */
-  precheck?: (rc: typeof readContract) => Promise<boolean>
+  precheck?: StepPrecheck
   userAddress: Address
 }
 
@@ -78,7 +136,7 @@ export interface ContractStepSkipped<
 }
 
 /**
- * A ContractStep that was executed and is now on-chain.
+ * A ContractStep that was mined; its transaction records whether execution reverted.
  */
 export interface ContractStepComplete<
   abi extends Abi = Abi,
@@ -90,6 +148,7 @@ export interface ContractStepComplete<
   tx: {
     hash: `0x${string}`
     timestamp: number
+    failed: boolean
   }
 }
 
@@ -138,6 +197,9 @@ export type ActionStep<
     'nonpayable' | 'payable'
   >
 > =
+  | AtomicBatchStepPending
+  | AtomicBatchStepSubmitted
+  | AtomicBatchStepComplete
   | ContractStepPending<abi, functionName>
   | ContractStepSkipped<abi, functionName>
   | ContractStepComplete<abi, functionName>
@@ -155,6 +217,8 @@ interface BaseAction<
 > {
   id: string
   label: string
+  details?: string
+  invalidated?: boolean
   fromAddress: Address
   steps: ActionStep<abi, functionName>[]
 }
@@ -169,6 +233,9 @@ export interface ContractAction<
   >
 > extends BaseAction<abi, functionName> {
   steps: (
+    | AtomicBatchStepPending
+    | AtomicBatchStepSubmitted
+    | AtomicBatchStepComplete
     | ContractStepPending<abi, functionName>
     | ContractStepSkipped<abi, functionName>
     | ContractStepComplete<abi, functionName>
@@ -183,6 +250,9 @@ export type Action<
   >
 > = BaseAction | ModifyUserListAction | ContractAction<abi, functionName>
 
+/**
+ * Determine whether every step has finished without an on-chain failure.
+ */
 export function actionIsComplete<
   abi extends Abi = Abi,
   functionName extends ContractFunctionName<abi, 'nonpayable' | 'payable'> = ContractFunctionName<
@@ -190,9 +260,23 @@ export function actionIsComplete<
     'nonpayable' | 'payable'
   >
 >(action: BaseAction<abi, functionName>) {
-  return !action.steps.some((s) => !stepIsComplete<abi, functionName>(s))
+  return !actionHasFailed(action) && !action.steps.some((s) => !stepIsComplete<abi, functionName>(s))
 }
 
+/**
+ * Derive terminal action failure solely from the transaction outcomes of contract and atomic-batch steps.
+ */
+export function actionHasFailed(action: Pick<Action, 'steps'>) {
+  return action.steps.some((step) =>
+    step.type === 'CONTRACT'
+      ? 'tx' in step && step.tx.failed === true
+      : step.type === 'ATOMIC_BATCH' && step.receipts?.some((receipt) => receipt.failed === true)
+  )
+}
+
+/**
+ * Determine completion from a step's persisted confirmation metadata.
+ */
 export function stepIsComplete<
   const abi extends Abi = Abi,
   functionName extends ContractFunctionName<abi, 'nonpayable' | 'payable'> = ContractFunctionName<
@@ -201,6 +285,9 @@ export function stepIsComplete<
   >
 >(step: ActionStep<abi, functionName>) {
   switch (step.type) {
+    case 'ATOMIC_BATCH': {
+      return step.receipts !== undefined
+    }
     case 'CONTRACT': {
       return 'tx' in step || 'skipped' in step
     }
@@ -217,101 +304,14 @@ export function stepIsComplete<
 }
 
 /**
- * Worker utility that can process a ContractAction and all its included steps.
- * Processes the steps sequentially, handling prechecks, transactions, and state updates. Integrates with ActionQueueContext for state management.
+ * Retain multi-step actions, protected single steps, and failed requests awaiting investigation.
  */
-export function useContractActionProcessor() {
-  const { dispatch, actions } = useContext(ActionQueueContext)
-  const { viewMessage, isProcessing, setStatus, processTransaction } = useTxStatus()
-  const publicClient = usePublicClient()
-
-  async function doAction(action: ContractAction): Promise<boolean> {
-    if (!publicClient) {
-      setStatus('error', 'No connection to mission control! Please check network connection.')
-      return false
-    }
-
-    dispatch({
-      type: 'UPDATE',
-      payload: action,
-    })
-    setStatus('building')
-    for (let i = 0; i < action.steps.length; i++) {
-      const step = action.steps[i]
-      if (stepIsComplete(step)) continue
-
-      if (step.type !== 'CONTRACT') {
-        setStatus('error', 'Cosmic microwave interference! Failed to parse that action')
-        return false
-      }
-
-      // Do the Contract interaction
-
-      // First, if there is a precheck, check it
-      if (step.precheck && (await step.precheck(readContract))) {
-        // Precheck passed, so this step can be skipped
-        action.steps[i] = { ...step, skipped: true }
-        dispatch({
-          type: 'UPDATE',
-          payload: action,
-        })
-        continue
-      }
-
-      // No precheck, or precheck failed. Do the transaction.
-      try {
-        const rs = await processTransaction(step.config)
-        if (!rs) {
-          setStatus('error', 'Communications jammed! Transaction could not be sent')
-          return false
-        }
-        if (rs.status == 'reverted') {
-          setStatus('error', 'Signal lost... Transaction was added to the blockchain, but reverted.')
-          return false
-        }
-
-        // Interaction was successful. Mark this step as complete
-        const block = await publicClient.getBlock({ blockNumber: rs.blockNumber })
-        action.steps[i] = {
-          ...step,
-          tx: {
-            hash: rs.transactionHash,
-            timestamp: Number(block.timestamp),
-          },
-        }
-        dispatch({
-          type: 'UPDATE',
-          payload: action,
-        })
-      } catch (err) {
-        setStatus('error', `Unexpected failure: ${(err as Error).message}`)
-        return false
-      }
-    }
-    return true
-  }
-
-  async function continueAction(id: string) {
-    const action = actions.find((a) => a.id == id)
-    if (typeof action == 'undefined') {
-      setStatus('error', 'Cosmic microwave interference! Failed to find that action')
-      return false
-    }
-    const rs = action.steps.findIndex((s) => s.type !== 'CONTRACT')
-    if (rs >= 0) {
-      setStatus(
-        'error',
-        `Cosmic microwave interference! Unable to parse ${action.steps[rs].type} steps in these actions`
-      )
-      return false
-    }
-    return doAction(action as ContractAction)
-  }
-
-  return {
-    viewMessage,
-    isProcessing,
-    doAction,
-    continueAction,
-  }
+export function shouldQueueAction(action: Pick<Action, 'steps'>) {
+  return (
+    actionHasFailed(action) ||
+    action.steps.length > 1 ||
+    action.steps.some(
+      (step) => step.type === 'ATOMIC_BATCH' || (step.type === 'CONTRACT' && typeof step.precheck === 'object')
+    )
+  )
 }

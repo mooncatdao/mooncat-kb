@@ -2,7 +2,7 @@ import { NFTX_POOL_CONFIG, NftxAdoptType, splitNftxId, VAULT_TOKENS_RANDOM, VAUL
 import { getQueryInt } from 'lib/util'
 import zeroxPrice from 'lib/zeroxPrice'
 import zeroxQuote from 'lib/zeroxQuote'
-import { NextRequest } from 'next/server'
+import type { NextRequest } from 'next/server'
 import { isAddress, parseEther } from 'viem'
 
 const API_KEY = process.env['ZEROX_API_KEY']
@@ -38,7 +38,7 @@ export async function GET(request: NextRequest, ctx: RouteContext<'/api/nftx-pri
     console.error('[nftx-price] No 0x API key set!')
     return Response.json({ ok: false }, { status: 500 })
   }
-  console.log('[nftx-price] Fetching from 0x API...', API_KEY.slice(0,5))
+  console.log('[nftx-price] Fetching from 0x API...', API_KEY.slice(0, 5))
   const searchParams = request.nextUrl.searchParams
 
   // What currency should be exchanged for vault tokens?
@@ -55,7 +55,9 @@ export async function GET(request: NextRequest, ctx: RouteContext<'/api/nftx-pri
   }
   const tokenAmount = parseAdoptType(adoptType, searchParams)
 
-  // First get a price quote for this token
+  // https://docs.0x.org/evm/0x-swap-api/additional-topics/exact-buy
+
+  // First get a "indicatative price" for this token
   // https://0x.org/docs/0x-swap-api/guides/swap-tokens-with-0x-swap-api#1-get-an-indicative-price
   let jsonData
   try {
@@ -71,28 +73,29 @@ export async function GET(request: NextRequest, ctx: RouteContext<'/api/nftx-pri
     return Response.json(
       {
         blockNumber: jsonData.blockNumber,
-        WETH: jsonData.sellAmount,
+        WETH: jsonData.maxSellAmount,
       },
       { headers }
     )
   }
 
-  // User is wanting a swap commitment. Turn this into an actual quote
+  // User is wanting a swap commitment. Turn this into a "firm quote"
   // https://0x.org/docs/0x-swap-api/guides/swap-tokens-with-0x-swap-api#3-fetch-a-firm-quote
   const taker = searchParams.get('taker')
   if (taker == null || !isAddress(taker)) {
     return Response.json({ ok: false }, { status: 400 })
   }
   try {
-    jsonData = await zeroxQuote(API_KEY, NFTX_POOL_CONFIG[tokenName].address, jsonData.sellAmount, taker, sellCurrency)
+    jsonData = await zeroxQuote(
+      API_KEY,
+      NFTX_POOL_CONFIG[tokenName].address,
+      tokenAmount.toString(),
+      taker,
+      sellCurrency
+    )
   } catch (err) {
     console.error('Error fetching 0x quote:', err)
     return Response.json({ ok: false }, { status: 502 })
   }
-  if (BigInt(jsonData.minBuyAmount) < tokenAmount) {
-    console.error('0x quote is too low', tokenAmount - BigInt(jsonData.minBuyAmount))
-    return Response.json({ ok: false }, { status: 500 })
-  }
-
   return Response.json(jsonData, { headers })
 }

@@ -426,7 +426,7 @@
         "data/agent-query-cases.json",
         "data/agent-coding-patterns.json"
       ],
-      "notes": "A compact 28-file ChainStation source snapshot now pins master commit 5df03ab465d46f59f3e4d4a05e4e85fc90abdc0a and indexes ten application/data surfaces with exact evidence paths, source/configuration/runtime classifications, ADR-intent separation, benchmark coverage, and offline hash/shape validation. It intentionally excludes full-repository coverage, external responses, secrets, deployment verification, and live state."
+      "notes": "A compact 28-file ChainStation source snapshot now pins master commit 527e7551d3a79faa25d40b62f3594e98ac699563 and indexes ten application/data surfaces with exact evidence paths, source/configuration/runtime classifications, ADR-intent separation, benchmark coverage, and offline hash/shape validation. It intentionally excludes full-repository coverage, external responses, secrets, deployment verification, and live state."
     },
     {
       "key": "upstream-snapshot-provenance-manifest",

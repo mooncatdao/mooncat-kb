@@ -1,5 +1,5 @@
 'use client'
-import { useContext, useEffect, useRef, useState } from 'react'
+import { useContext, useEffect, useMemo, useRef, useState } from 'react'
 import MoonCatThumb from './MoonCatThumb'
 import MoonCatViewSelector from './MoonCatViewSelector'
 import AddToListButton from './AddToListButton'
@@ -8,12 +8,13 @@ import Pagination from './Pagination'
 import LoadingIndicator from './LoadingIndicator'
 import useMoonCatListings from 'lib/useMoonCatListings'
 import useSignedIn from 'lib/useSignedIn'
-import { MoonCatData, MoonCatFilterSettings, TypedFieldMeta } from 'lib/types'
+import { VIEW_LABEL_DISPLAY_NAMES } from 'lib/types'
+import type { MoonCatData, MoonCatFilterSettings, TypedFieldMeta, ViewLabel } from 'lib/types'
 import { MOONCAT_TRAITS_ARB, ONE_HOUR, queryToFilterSettings } from 'lib/util'
-import { usePathname, useRouter, useSearchParams } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import { pad } from 'viem'
 import { Listing } from 'lib/sequenceData'
-import { keepPreviousData, useQuery } from '@tanstack/react-query'
+import { useQuery } from '@tanstack/react-query'
 import useTabbieHook from 'lib/useTabbieHook'
 import { AppVisitorContext } from 'lib/AppVisitorProvider'
 
@@ -193,8 +194,8 @@ interface Props {
   moonCats: number[] | 'all'
   perPage?: number
   extraParams?: Record<string, string>
-  isEventActive?: boolean
   showListings?: boolean
+  forcedLabels?: string
 }
 
 const MoonCatGrid = ({
@@ -202,9 +203,28 @@ const MoonCatGrid = ({
   moonCats: allMoonCats,
   perPage,
   extraParams,
-  isEventActive = false,
   showListings = true,
+  forcedLabels,
 }: Props) => {
+  const {
+    state: { viewPreferences },
+  } = useContext(AppVisitorContext)
+  const gridClassName = `item-grid grid-${viewPreferences.gridStyle}`
+
+  // Parse forcedLabels string into a Set<ViewLabel>
+  const forcedLabelSet = useMemo(() => {
+    if (!forcedLabels) return undefined
+    const labels = new Set<ViewLabel>()
+    for (const token of forcedLabels.split(/\s+/)) {
+      if (token && VIEW_LABEL_DISPLAY_NAMES.hasOwnProperty(token as ViewLabel)) {
+        labels.add(token as ViewLabel)
+      } else {
+        console.warn(`Forced label ${token} is not among ${Object.keys(VIEW_LABEL_DISPLAY_NAMES)}`)
+      }
+    }
+    return labels.size > 0 ? labels : undefined
+  }, [forcedLabels])
+
   const [filterState, setFilterState] = useState<SearchState>(() => {
     // On first render, pull the values from the URL
     if (typeof window == 'undefined') {
@@ -405,14 +425,7 @@ const MoonCatGrid = ({
 
   return (
     <div className="mooncat-grid">
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'baseline',
-          padding: '1rem 0',
-        }}
-        className="text-scrim"
-      >
+      <div className="filter-bar">
         {filteredData.data.totalLength > 1 && (
           <Filter
             currentFilters={filterState.filters}
@@ -424,7 +437,7 @@ const MoonCatGrid = ({
           />
         )}
         <div style={{ flexGrow: 10 }} />
-        <MoonCatViewSelector isEventActive={isEventActive} />
+        <MoonCatViewSelector forcedLabels={forcedLabelSet} />
         {isSignedIn && (
           <div style={{ paddingLeft: '1rem' }}>
             <AddToListButton
@@ -435,14 +448,13 @@ const MoonCatGrid = ({
           </div>
         )}
       </div>
-      <div className="item-grid" style={{ margin: '0 0 2rem' }} ref={gridRef}>
+      <div className={gridClassName} style={{ margin: '0 0 2rem' }} ref={gridRef}>
         {filteredData.data.moonCats.map((mc) => (
           <MoonCatThumb
             key={mc.rescueOrder}
             id={`mooncat-${mc.rescueOrder}`}
             moonCat={mc}
             listing={showListings ? listingMap[mc.rescueOrder] : undefined}
-            isEventActive={isEventActive}
             isAwoken={awokenMoonCats.has(mc.rescueOrder)}
             thumbHandler={thumbHandler}
           />
