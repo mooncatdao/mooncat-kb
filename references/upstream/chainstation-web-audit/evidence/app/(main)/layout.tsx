@@ -25,7 +25,7 @@ const setback = localFont({
 
 export default function MainLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${roboto.variable} ${player2.variable} ${setback.variable}`}>
+    <html lang="en" className={`${roboto.variable} ${player2.variable} ${setback.variable}`} suppressHydrationWarning>
       <body>
         <GoogleAnalytics />
         <AppVisitorProvider>{children}</AppVisitorProvider>

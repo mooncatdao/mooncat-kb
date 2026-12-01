@@ -1,6 +1,6 @@
-import { MoonCatData } from 'lib/types'
+import type { NextRequest } from 'next/server'
+import type { MoonCatData } from 'lib/types'
 import { filterMoonCatList, getQueryInt, queryToFilterSettings } from 'lib/util'
-import { NextRequest } from 'next/server'
 import _rawTraits from 'lib/mooncat_traits.json'
 import moonCatRescues from 'lib/mooncat_rescues.json'
 import { getCombinedListings } from 'lib/marketplaceUtils'
