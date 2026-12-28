@@ -20,7 +20,7 @@ Each compact row contains:
 - selected raw visual traits: `rescueYear`, `hueInt`, `hueName`, `pale`,
   `facing`, `expression`, `pattern`, and `pose`;
 - canonical released-Genesis membership;
-- versioned derived human-facing color key/label;
+- derived `color.key`, `color.label` and `color.kind`;
 - canonical-derived rescue/history bucket keys;
 - community-curated character-category keys; and
 - a detailed finalized name-index record, or `null` when unnamed.
@@ -33,7 +33,7 @@ original schema and validation contract.
 ## Source priority and trust
 
 The generator selects identities and raw visual fields from the checked-in
-`mooncat_traits.json` reference, then exhaustively compares every row with
+`mooncat_traits.json` reference, then compares selected fields on every row with
 LibMoonCat. It uses mooncatparser only as a nonempty renderability check; parser
 pixels and colors are not promoted into trait or palette data.
 
@@ -46,7 +46,8 @@ membership in the committed build.
 
 Color keys and labels are derived under `mooncat-human-hue-v1` from
 `data/color-classification.json`. Raw hue, pale, and Genesis evidence remains in
-the row. A color label is not an on-chain trait, RGB/hex palette, rarity claim,
+the row. See the [fixture and population field comparison](color-classification.md#integration-and-limits)
+for filter examples. A color label is not an on-chain trait, RGB/hex palette, rarity claim,
 or rendering proof.
 
 ## Finalized naming snapshot
@@ -89,14 +90,37 @@ python scripts/validate-mooncat-population.py
 python scripts/diff-mooncat-population.py --check
 ```
 
-The JavaScript verification runs in one Node process with inputs passed through
-stdin. Generation and validation each check all 25,440 LibMoonCat identifier
-round trips, extended traits, and mooncatparser outputs. Identity, range,
-membership, source-hash, naming, and parser failures are fatal.
+The validator checks all eight top-level fields on every one of the 25,440
+rows against local inputs and derivations. The manifest lists input hashes
+and field provenance. The linked validation report records counts and exceptions.
+
+1. `catId` matches the unique bytes5 ID in `mooncat_traits.json`.
+2. `rescueOrder` matches the source value and array position (0–25,439).
+3. `traits` equals the eight raw source fields listed above.
+4. `genesis` agrees with released membership and the source marker (96 cats).
+5. `color` equals the policy result recomputed from source hue fields and Genesis membership.
+6. `rescueBuckets` matches the rescue bucket index by rescue order.
+7. `characterCategories` matches the community index by rescue order.
+8. The validator compares `name` to the pinned finalized record by rescue order (1,233 records, 24,207 nulls). The generator also checks each name record’s `catId` against the source row at that order.
+
+Generation and validation each send only the 25,440 `catId` and
+`rescueOrder` pairs through stdin to one Node process. Identity, range, membership, source-hash, naming and parser
+failures are fatal. LibMoonCat
+`parseCatId`, `getRescueOrder` and `getMoonCatIdByRescueIndex` must reproduce
+the identity and round trip. The separate mooncatparser check requires rows
+and non-null pixels. It establishes no pixel or palette equivalence.
+
+For every row, the LibMoonCat `getTraits('extended', id)` comparison covers
+`rescueOrder` → `rescueIndex`, `hueInt` → `hueValue`, `hueName` → `hue`, plus
+same-name `catId`, `rescueYear`, `pale`, `facing`, `expression`, `pattern`,
+`pose` and `genesis` (absent source marker defaults to false). Full row
+coverage applies to these selected comparisons. LibMoonCat does not verify
+the derived color, bucket or category joins, or names. Recomputing the
+local joins demonstrates consistency with the pinned inputs only.
 
 Representational trait disagreements do not overwrite either source. The
 compact `validation-report.json` lists every affected MoonCat and groups repeat
-patterns. The committed build records 2,524 comparisons across 2,511 cats:
+patterns. The committed build records 2,524 differences across 2,511 cats:
 2,218 `hueName` differences and 306 `hueInt` differences. These include the
 known `skyblue`/`skyBlue` representation and Genesis sentinel differences as
 well as all other full-population hue comparisons.

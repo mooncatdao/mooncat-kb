@@ -1890,7 +1890,7 @@
         "generated"
       ],
       "sizeBytes": 104930,
-      "sha256": "c86b17f2dfc6de5be86e98b84deeefaaf308325295cad8342189af3fe96aa5ae",
+      "sha256": "9c43a688620758410f658e7bad4ad269f87c1d7fc6f976b02d3c85529d970140",
       "agentRoutes": [
         "use-agent-context-packs"
       ],
@@ -1917,8 +1917,8 @@
       "statuses": [
         "curated"
       ],
-      "sizeBytes": 35361,
-      "sha256": "712e008f6ba2f70fb2a9305ac4d79139ba07a43fdb854a1489a6361084691ddc",
+      "sizeBytes": 35747,
+      "sha256": "898dd23d1e44b9a3ed9449c6795441170750f6bbb8ee70b42f9e963954db5386",
       "agentRoutes": [
         "review-kb-gaps",
         "use-agent-context-packs",
@@ -7168,8 +7168,8 @@
         "curated",
         "doc"
       ],
-      "sizeBytes": 3230,
-      "sha256": "d35d479d6744f7d4d3ef111bde8256a4799052dbe4435692d78f05f0c1377c0a",
+      "sizeBytes": 5107,
+      "sha256": "101344542c792b4116258ee22631dad6cf2eb647bcb4d72911167cd436f811dc",
       "agentRoutes": [
         "classify-mooncat-colors"
       ],
@@ -7713,8 +7713,8 @@
         "curated",
         "doc"
       ],
-      "sizeBytes": 6097,
-      "sha256": "d37bd032b0bfa0c6b754f925a41c8ded2dc20a18947cf523f748cb33ad104ccf",
+      "sizeBytes": 7836,
+      "sha256": "77c97783c70c20c6929071c3d3eb26a3b024f710fbba218129d7f4c2d995e099",
       "agentRoutes": [
         "query-mooncat-population"
       ],
@@ -9339,8 +9339,8 @@
         "curated",
         "script"
       ],
-      "sizeBytes": 6812,
-      "sha256": "8673d39dd7667ca086b3ee61bcf61f34413be303f7b7a5a73e5cc4b6a052f189",
+      "sizeBytes": 10305,
+      "sha256": "204efcb68b94b3e34df27f6b1545bfb501ebe25d46cae5388e0feb0cfd04e975",
       "agentRoutes": [
         "query-mooncat-population"
       ],

@@ -224,6 +224,7 @@
       ],
       "notes": [
         "Use scripts/query-mooncats.py for exact catId/rescueOrder lookup and multi-field filters without loading raw sources or every shard into agent context.",
+        "Match --color against color.key (sky-blue) or color.label (Sky Blue) and --hue-name against traits.hueName (skyblue). Both use case-insensitive exact matching.",
         "Treat color labels as derived metadata, rescue buckets as canonical-derived, and character categories as community-curated.",
         "Finalized names are pinned monotonic enrichment at the manifest revision; provisional/live naming and newer chain state are excluded.",
         "Use the validation report through the manifest for exhaustive mismatch counts; do not silently normalize LibMoonCat/source disagreements."
@@ -266,6 +267,7 @@
         "data/sources.json"
       ],
       "notes": [
+        "The prototype-only question in color policy unresolvedQuestions[1] is outdated. The fixture uses colorClassification. All 25,440 population rows store color.key, color.label and color.kind at build time.",
         "Use derived labels only for search, filtering, and display; preserve hueInt, hueName, pale, and genesis.",
         "Do not turn labels into palette, RGB, rendering, rarity, or canonical on-chain trait claims.",
         "Genesis black and white require their source-backed sentinel fields and are not circular hue values."
