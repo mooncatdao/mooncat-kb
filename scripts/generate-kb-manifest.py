@@ -313,6 +313,8 @@ def file_classification(relative_path: str) -> tuple[str, list[str], str, list[s
     if relative_path in RENDER_UTILITY_ROLES:
         role, topics = RENDER_UTILITY_ROLES[relative_path]
         return role, topics, "curated", ["curated", "script"]
+    if relative_path == "scripts/fixtures/verify-onchain-materialization-25798234.py.txt":
+        return "project-metadata", ["provenance", "onchain-materialization"], "curated", ["curated"]
     if relative_path in ONCHAIN_MATERIALIZATION_UTILITY_ROLES:
         role, topics = ONCHAIN_MATERIALIZATION_UTILITY_ROLES[relative_path]
         return role, topics, "curated", ["curated", "script"]

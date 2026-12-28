@@ -145,7 +145,7 @@
       "command": "python scripts/validate-adr-snapshot-inventory.py",
       "required": true,
       "exitStatus": 0,
-      "outputSummary": "......... ---------------------------------------------------------------------- Ran 9 tests in 0.282s OK"
+      "outputSummary": "......... ---------------------------------------------------------------------- Ran 9 tests in 0.153s OK"
     },
     {
       "command": "python scripts/validate-chainstation-surfaces.py",
@@ -169,18 +169,18 @@
       "command": "python scripts/validate-kb-manifest.py",
       "required": true,
       "exitStatus": 0,
-      "outputSummary": "OK: 310 maintained files, 78 explicit exclusions, 154 generated artifacts with provenance ownership; hashes, routes, and commands validated"
+      "outputSummary": "OK: 312 maintained files, 78 explicit exclusions, 154 generated artifacts with provenance ownership; hashes, routes, and commands validated"
     }
   ],
   "counts": {
     "requiredCommandCount": 28,
     "failedRequiredCommandCount": 0,
     "duplicateNamespaceCount": 13,
-    "internalPathsChecked": 2907,
+    "internalPathsChecked": 2909,
     "piiWarningCount": 0,
     "warningCount": 0,
     "errorCount": 0,
-    "manifestMaintainedFileCount": 310,
+    "manifestMaintainedFileCount": 312,
     "manifestExcludedFileCount": 78
   },
   "duplicateIdChecks": {
@@ -254,7 +254,7 @@
     "errors": []
   },
   "internalPathChecks": {
-    "checked": 2907,
+    "checked": 2909,
     "errors": [],
     "warnings": []
   },
