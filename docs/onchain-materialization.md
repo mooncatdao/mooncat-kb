@@ -31,16 +31,31 @@ At a new run, the verifier:
 
 1. requires `eth_chainId` to equal Ethereum mainnet chain ID 1;
 2. requests `eth_getBlockByNumber("finalized")` and otherwise falls back to the
-   observed head minus at least 64 confirmations;
+   observed head minus the configured block depth;
 3. records the selected block's number, hash, timestamp, and selection mode;
 4. passes that exact block number to every `eth_getCode` and `eth_call`; and
 5. fetches the block again after verification and requires the same hash.
 
-An explicit `--block-number` can reproduce a historical snapshot only when it
-is at or before the provider's finalized block, or at or before the same
-conservative fallback ceiling when the finalized tag is unavailable. `--resume`
-requires the checkpoint's block number to resolve to the same hash before any
-additional calls. No transaction, signature, trace, impersonation, or state
+For new selections, `--fallback-confirmations` defaults to 64 blocks and
+accepts any integer at least 64. For new runs, callers passing 32–63 must omit
+that option or raise it to at least 64. The separate representative sample
+range remains 32–64. If the provider cannot supply the finalized tag, the
+verifier selects the observed head minus this depth and stops if the head is
+below the depth. This depth-based fallback cannot establish consensus finality.
+
+An explicit `--block-number` may equal or precede the provider's finalized
+block, or the same depth ceiling when the tag is unavailable. New explicit
+fallbacks record `explicit-block-number-at-or-before-fallback-depth-ceiling`.
+For an existing checkpoint, `--resume` ignores the depth option. Legacy
+commands such as `--resume --fallback-confirmations 32` still accept 32–63.
+Values below 32 remain invalid. Plans require at least 64. A missing checkpoint
+stops the resume before any new selection. Resuming requires
+the exact recorded number and hash and retains the original selection mode and
+depth, including legacy depths below 64 and the old explicit fallback label.
+Resuming neither selects a new block nor certifies a legacy depth under the
+new minimum. The snapshot above used `rpc-finalized-tag` with no fallback.
+
+No transaction, signature, trace, impersonation, or state
 mutation method is implemented.
 
 ## Local plan and network runs
@@ -173,7 +188,8 @@ It is not a full accessory ownership, definition, or worn-state index.
 
 ## Zero-network validation and claim boundary
 
-After a snapshot exists, run:
+Run `python scripts/validate-onchain-selection.py` for offline block selection,
+resume and provenance tests. After a snapshot exists, run:
 
 ```text
 python scripts/validate-onchain-materialization.py
@@ -187,6 +203,13 @@ completion counts, tri-state comparison accounting, checkpoint agreement, and bo
 accessory evidence without using the network. The audit's `--allow-missing`
 mode still performs full validation whenever this committed manifest exists;
 default validation fails if it is absent.
+
+The original manifest for block 25798234 records the verifier at
+`scripts/verify-onchain-materialization.py`. Only for that exact manifest
+SHA-256, the validator checks the recorded byte count and SHA-256 against
+`scripts/fixtures/verify-onchain-materialization-25798234.py.txt`, a preserved
+copy of the original source. It never executes the copy. All other inputs
+and every other manifest use the current files at their recorded paths.
 
 This snapshot establishes deployed runtime presence and exhaustive ABI-call
 behavior for the three recorded per-cat surfaces only at its exact block. The

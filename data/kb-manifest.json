@@ -1516,7 +1516,7 @@
     "boundary": "Coverage records checked-in evidence and deterministic ownership; it does not resolve missing upstream facts or establish live/current state."
   },
   "coverage": {
-    "maintainedFileCount": 310,
+    "maintainedFileCount": 312,
     "excludedFileCount": 78,
     "unclassifiedMaintainedFileCount": 0
   },
@@ -7869,8 +7869,8 @@
         "curated",
         "doc"
       ],
-      "sizeBytes": 10007,
-      "sha256": "0732fd7a712b9ad88b4d015fee7e3f22c7fafd6d2aa95055b9aede88089114d5",
+      "sizeBytes": 11519,
+      "sha256": "f35512614efa9aac3039c92543a8a97adf1610d57c296b4fa241d983a42adf4b",
       "agentRoutes": [
         "verify-pinned-onchain-materialization"
       ],
@@ -8568,6 +8568,28 @@
       "directAgentLoadRecommended": false
     },
     {
+      "path": "scripts/fixtures/verify-onchain-materialization-25798234.py.txt",
+      "fileRole": "project-metadata",
+      "topics": [
+        "provenance",
+        "onchain-materialization"
+      ],
+      "curationMode": "curated",
+      "statuses": [
+        "curated"
+      ],
+      "sizeBytes": 53959,
+      "sha256": "bb91887b6ed2d3fdf3c3b8fcffee852884e10d7a67693517b95ac469c964c9df",
+      "agentRoutes": [],
+      "taskRecipes": [],
+      "generatorCommand": null,
+      "checkCommand": null,
+      "validatorCommands": [],
+      "provenancePath": null,
+      "sourceBackedStatus": "not-applicable",
+      "directAgentLoadRecommended": false
+    },
+    {
       "path": "scripts/generate-agent-context-packs.py",
       "fileRole": "generator",
       "topics": [
@@ -8606,8 +8628,8 @@
         "curated",
         "script"
       ],
-      "sizeBytes": 24734,
-      "sha256": "c18da2f4cb5b48f600935a6caf48b12f58eecfb9433704861397a56c6254f185",
+      "sizeBytes": 24926,
+      "sha256": "735a03a353c506521e1e9a8f212dde387d7e240bda9e124e020024c898d6d997",
       "agentRoutes": [],
       "taskRecipes": [],
       "generatorCommand": null,
@@ -9393,14 +9415,37 @@
         "curated",
         "script"
       ],
-      "sizeBytes": 34593,
-      "sha256": "f9025072501396e1b6ccc8970d156611832e32ce4759c700a3da13e3262fc4de",
+      "sizeBytes": 35710,
+      "sha256": "374e3669409045a7f6fce0329f94a0d5848ceb8af332638659fb283356ecb7ad",
       "agentRoutes": [
         "verify-pinned-onchain-materialization"
       ],
       "taskRecipes": [
         "verify-pinned-onchain-materialization"
       ],
+      "generatorCommand": null,
+      "checkCommand": null,
+      "validatorCommands": [],
+      "provenancePath": null,
+      "sourceBackedStatus": "not-applicable",
+      "directAgentLoadRecommended": false
+    },
+    {
+      "path": "scripts/validate-onchain-selection.py",
+      "fileRole": "validator",
+      "topics": [
+        "validation",
+        "agent-workflow"
+      ],
+      "curationMode": "curated",
+      "statuses": [
+        "curated",
+        "script"
+      ],
+      "sizeBytes": 10243,
+      "sha256": "745b76aadddf16d3924d54befa3416f8a697416555c16542140b7650f425d361",
+      "agentRoutes": [],
+      "taskRecipes": [],
       "generatorCommand": null,
       "checkCommand": null,
       "validatorCommands": [],
@@ -9468,8 +9513,8 @@
         "curated",
         "script"
       ],
-      "sizeBytes": 53959,
-      "sha256": "bb91887b6ed2d3fdf3c3b8fcffee852884e10d7a67693517b95ac469c964c9df",
+      "sizeBytes": 55359,
+      "sha256": "6a24866d46575618614b82d4e2318bf167ef0e3e4279704985b1875087264ffe",
       "agentRoutes": [
         "verify-pinned-onchain-materialization"
       ],

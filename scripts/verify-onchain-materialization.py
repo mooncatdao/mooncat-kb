@@ -40,6 +40,8 @@ from onchain_materialization_lib import (
 )
 
 
+MIN_FALLBACK_DEPTH = 64
+LEGACY_RESUME_MIN_DEPTH = 32
 OUTPUT_ROOT = ROOT / "data/onchain-materialization"
 MANIFEST_PATH = OUTPUT_ROOT / "manifest.json"
 CHECKPOINT_PATH = OUTPUT_ROOT / "checkpoint.json"
@@ -78,7 +80,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--representative-count", type=int, default=48)
     parser.add_argument("--rpc-batch-size", type=int, default=25)
     parser.add_argument("--shard-size", type=int, default=1000)
-    parser.add_argument("--fallback-confirmations", type=int, default=64)
+    parser.add_argument(
+        "--fallback-confirmations", type=int, default=MIN_FALLBACK_DEPTH,
+        help=f"Depth below observed head when finalized is unavailable (default and minimum {MIN_FALLBACK_DEPTH} blocks). "
+             "Limits explicit blocks too. Depth does not establish consensus finality. "
+             f"Checkpoint resumes ignore this option but still accept legacy values from {LEGACY_RESUME_MIN_DEPTH}.",
+    )
     parser.add_argument("--timeout", type=float, default=30)
     parser.add_argument("--retries", type=int, default=4)
     parser.add_argument("--accessory-scan-limit", type=int, default=1000)
@@ -96,8 +103,11 @@ def validate_args(args: argparse.Namespace) -> None:
         raise MaterializationError("--rpc-batch-size must be 1..100")
     if args.shard_size not in {100, 200, 250, 400, 500, 1000}:
         raise MaterializationError("--shard-size must be one of 100, 200, 250, 400, 500, 1000")
-    if args.fallback_confirmations < 32:
-        raise MaterializationError("--fallback-confirmations must be at least 32")
+    if args.resume and not args.plan:
+        if args.fallback_confirmations < LEGACY_RESUME_MIN_DEPTH:
+            raise MaterializationError(f"--fallback-confirmations must be at least {LEGACY_RESUME_MIN_DEPTH} for --resume")
+    elif args.fallback_confirmations < MIN_FALLBACK_DEPTH:
+        raise MaterializationError(f"--fallback-confirmations must be at least {MIN_FALLBACK_DEPTH} blocks")
     if not 1 <= args.timeout <= 120:
         raise MaterializationError("--timeout must be 1..120 seconds")
     if not 0 <= args.retries <= 10:
@@ -160,46 +170,60 @@ def block_record(block: dict[str, Any], selection_mode: str, confirmations: int 
 
 
 def select_block(client: JsonRpcClient, args: argparse.Namespace, checkpoint: dict[str, Any] | None) -> dict[str, Any]:
+    if args.resume and (not isinstance(checkpoint, dict) or not isinstance(checkpoint.get("block"), dict)):
+        raise MaterializationError("--resume requires a checkpoint with a pinned block")
+    if checkpoint is None and args.fallback_confirmations < MIN_FALLBACK_DEPTH:
+        raise MaterializationError(f"new selections require at least {MIN_FALLBACK_DEPTH} fallback blocks")
     chain_id = client.call("eth_chainId", [])
     if int(chain_id, 16) != 1:
         raise MaterializationError(f"RPC chainId must be Ethereum mainnet 1; received {int(chain_id, 16)}")
-    if checkpoint:
+    if checkpoint is not None:
         expected = checkpoint["block"]
         block = client.call("eth_getBlockByNumber", [expected["numberHex"], False])
+        if not isinstance(block, dict):
+            raise MaterializationError("resume block is unavailable from provider")
         record = block_record(block, expected["selectionMode"], expected.get("fallbackConfirmations"))
+        if record["number"] != expected["number"] or record["numberHex"] != expected["numberHex"]:
+            raise MaterializationError("resume block number differs from checkpoint")
         if record["hash"] != expected["hash"]:
             raise MaterializationError("resume block hash no longer matches its recorded block number")
-        return record
-    if args.block_number is not None:
-        block = client.call("eth_getBlockByNumber", [hex(args.block_number), False])
-        if block is None:
-            raise MaterializationError("explicit block number is unavailable from provider")
-        try:
-            finalized = client.call("eth_getBlockByNumber", ["finalized", False])
-        except MaterializationError:
-            finalized = None
-        if finalized is not None:
-            finalized_record = block_record(finalized, "rpc-finalized-tag")
-            if args.block_number > finalized_record["number"]:
-                raise MaterializationError("explicit block number is newer than the provider finalized block")
-            return block_record(block, "explicit-block-number-at-or-before-rpc-finalized")
-        head = int(client.call("eth_blockNumber", []), 16)
-        conservative_ceiling = head - args.fallback_confirmations
-        if args.block_number > conservative_ceiling:
-            raise MaterializationError("explicit block number is newer than the conservative fallback finality ceiling")
-        return block_record(block, "explicit-block-number-at-or-before-fallback-finality", args.fallback_confirmations)
+        if expected.get("chainId") != 1 or type(expected.get("timestamp")) is not int or expected["timestamp"] <= 0:
+            raise MaterializationError("invalid checkpoint chain ID or timestamp")
+        # The manifest must retain the complete checkpoint record, including legacy metadata.
+        return expected.copy()
+
     try:
         finalized = client.call("eth_getBlockByNumber", ["finalized", False])
-        if finalized is not None:
-            return block_record(finalized, "rpc-finalized-tag")
     except MaterializationError:
-        pass
-    head = int(client.call("eth_blockNumber", []), 16)
-    selected = head - args.fallback_confirmations
-    if selected < 0:
-        raise MaterializationError("fallback finalized block would be negative")
+        finalized = None
+    depth = None
+    if finalized is not None:
+        record = block_record(finalized, "rpc-finalized-tag")
+        if args.block_number is None:
+            return record
+        ceiling = record["number"]
+        mode = "explicit-block-number-at-or-before-rpc-finalized"
+        limit = "provider finalized block"
+    else:
+        depth = args.fallback_confirmations
+        head = int(client.call("eth_blockNumber", []), 16)
+        if head < depth:
+            raise MaterializationError("observed head is below the configured fallback depth")
+        ceiling = head - depth
+        mode = ("head-minus-confirmations-fallback" if args.block_number is None
+                else "explicit-block-number-at-or-before-fallback-depth-ceiling")
+        limit = "fallback depth ceiling"
+
+    selected = ceiling if args.block_number is None else args.block_number
+    if selected > ceiling:
+        raise MaterializationError(f"explicit block number is newer than the {limit}")
     block = client.call("eth_getBlockByNumber", [hex(selected), False])
-    return block_record(block, "head-minus-confirmations-fallback", args.fallback_confirmations)
+    if not isinstance(block, dict):
+        raise MaterializationError("selected block is unavailable from provider")
+    record = block_record(block, mode, depth)
+    if record["number"] != selected:
+        raise MaterializationError("provider returned a different block number than requested")
+    return record
 
 
 def abi_batch(

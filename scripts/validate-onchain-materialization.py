@@ -33,6 +33,10 @@ from onchain_materialization_lib import (
 OUTPUT_ROOT = ROOT / "data/onchain-materialization"
 MANIFEST_PATH = OUTPUT_ROOT / "manifest.json"
 CHECKPOINT_PATH = OUTPUT_ROOT / "checkpoint.json"
+# Only this byte-identical receipt can refer to the archived implementation.
+HISTORICAL_MANIFEST_SHA256 = "20cf2c722c6b265da64295c1b5f90a95f09e94dcf5656cddd0eb816c80eb5d1d"
+VERIFIER_PATH = "scripts/verify-onchain-materialization.py"
+ARCHIVED_VERIFIER = "scripts/fixtures/verify-onchain-materialization-25798234.py.txt"
 SHA256 = re.compile(r"^[0-9a-f]{64}$")
 HEX_QUANTITY = re.compile(r"^0x(?:0|[1-9a-f][0-9a-f]*)$")
 CORE_KEYS = {
@@ -73,6 +77,20 @@ def load_population_and_renders() -> tuple[list[dict[str, Any]], list[dict[str, 
 def require_hash(value: Any, label: str) -> None:
     if not isinstance(value, str) or not SHA256.fullmatch(value):
         fail(f"invalid SHA-256 for {label}")
+
+
+def validate_input(record: dict[str, Any], manifest_hash: str) -> str:
+    if manifest_hash == HISTORICAL_MANIFEST_SHA256 and record.get("path") == VERIFIER_PATH:
+        current = (ROOT / VERIFIER_PATH).resolve()
+        if not current.is_relative_to(ROOT.resolve()):
+            fail("current verifier path escapes repository")
+        if not current.is_file():
+            fail("missing current verifier")
+        # The pinned manifest binds the original path, SHA-256 and byte count.
+        # Validate those same bytes at the archive location without executing them.
+        validate_file_record({**record, "path": ARCHIVED_VERIFIER}, "historical verifier")
+        return VERIFIER_PATH
+    return validate_file_record(record, "input file").relative_to(ROOT).as_posix()
 
 
 def validate_file_record(record: dict[str, Any], label: str, *, generated: bool = False) -> Path:
@@ -516,7 +534,8 @@ def main() -> int:
             return 0
         fail("data/onchain-materialization/manifest.json is missing; run the RPC verifier with an explicitly supplied environment endpoint")
     manifest = read_json(MANIFEST_PATH)
-    if MANIFEST_PATH.read_bytes() != json_bytes(manifest):
+    manifest_bytes = MANIFEST_PATH.read_bytes()
+    if manifest_bytes != json_bytes(manifest):
         fail("on-chain materialization manifest is not stable pretty-printed JSON")
     for path in sorted(OUTPUT_ROOT.rglob("*.json")):
         no_secret_bearing_values(read_json(path), path.relative_to(ROOT).as_posix())
@@ -545,9 +564,10 @@ def main() -> int:
             fail(f"runtime-code identity/length mismatch for {key}")
         require_hash(item.get("runtimeCodeSha256"), f"{key} runtime code")
         require_hash(item.get("runtimeCodeKeccak256"), f"{key} runtime code Keccak")
+    manifest_hash = sha256_bytes(manifest_bytes)
     input_paths = []
     for record in manifest.get("inputFiles", []):
-        input_paths.append(validate_file_record(record, "input file").relative_to(ROOT).as_posix())
+        input_paths.append(validate_input(record, manifest_hash))
     if len(input_paths) != len(set(input_paths)) or not input_paths:
         fail("input file records must be non-empty and unique")
     required_inputs = {
@@ -556,7 +576,7 @@ def main() -> int:
         "data/materialization-parity-results.json",
         "data/mooncat-population/manifest.json",
         "data/mooncat-renders/manifest.json",
-        "scripts/verify-onchain-materialization.py",
+        VERIFIER_PATH,
         "scripts/onchain_materialization_lib.py",
         *(registered[key]["abiArtifact"]["path"] for key in CORE_KEYS),
     }
