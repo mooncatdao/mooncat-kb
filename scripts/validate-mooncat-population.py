@@ -17,6 +17,7 @@ from mooncat_population_lib import (
     TRAIT_FIELDS,
     PopulationError,
     classify_color,
+    compare_rows,
     compute_js_validation,
     file_digest,
     load_committed_population,
@@ -89,10 +90,54 @@ def check_color_examples(rows: list[dict], policy: dict) -> None:
             fail(f"classified inconsistent sentinel {hue}, {spelling}, genesis={genesis}")
 
 
+def check_finalized_names(names: list[dict]) -> None:
+    """Check successful write order independently of file order and display text."""
+    slots = {(r["blockNumber"], r["logIndex"]) for r in names}
+    if len(slots) != len(names) or len({r["eventId"] for r in names}) != len(names):
+        fail("duplicate finalized naming position or event")
+    ordered = sorted(names, key=lambda r: (r["blockNumber"], r["transactionIndex"], r["logIndex"]))
+    for rank, record in enumerate(ordered, 1):
+        if record["namedOrder"] != rank:
+            fail("namedOrder does not follow canonical successful write order")
+
+
+def check_name_refresh_examples(rows: list[dict]) -> None:
+    """Use two known population identities and synthetic writes independent of the name pin."""
+    first, second = [
+        {
+            "catId": row["catId"],
+            "rescueOrder": row["rescueOrder"],
+            "nameRaw": "0x" + "01" * 32,
+            "blockNumber": 1,
+            "transactionIndex": i,
+            "logIndex": i,
+            "namedOrder": i + 1,
+            "eventId": f"fixture:{i}",
+        }
+        for i, row in enumerate(rows[:2])
+    ]
+    check_finalized_names([])
+    check_finalized_names([first])
+    check_finalized_names([second, first])
+    before = [{**rows[0], "name": first}, {**rows[1], "name": None}]
+    shared = [before[0], {**before[1], "name": second}]
+    changed = [{**before[0], "name": {**first, "nameRaw": "0x" + "02" * 32}}, shared[1]]
+    for old, new, growth, mutations in (
+        (shared, shared, 0, 0),
+        (before, shared, 1, 0),
+        (shared, before, 0, 1),
+        (shared, changed, 0, 1),
+    ):
+        result = compare_rows(old, new)
+        if (result["newlyNamedCount"], result["immutableNameMutationCount"]) != (growth, mutations):
+            fail("unexpected classification of finalized name growth or mutation")
+
+
 def main() -> int:
     manifest, rows = load_committed_population()
     source_rows = load_traits()
     names, metadata, snapshot = load_name_snapshot()
+    check_finalized_names(names)
     genesis, buckets_by_order, characters_by_order, bucket_counts, character_counts = load_memberships()
     policy = read_json(COLOR_PATH)
     report_path = POPULATION_DIR / "validation-report.json"
@@ -179,6 +224,7 @@ def main() -> int:
     if report["colors"]["counts"] != dict(sorted(color_counts.items())):
         fail("validation report color counts are stale")
 
+    check_name_refresh_examples(rows)
     check_color_examples(rows, policy)
     _, js_report = compute_js_validation(source_rows)
     if report.get("javascriptChecks") != js_report:

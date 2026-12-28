@@ -79,6 +79,22 @@ test('decodes original CatNamed while preserving raw bytes and identifier annota
   assert.match(result.event.semantics.stateRelationship, /persistent naming state/);
 });
 
+test('preserves raw logs and bytes for repeated blanks, removed nonzero logs and non-UTF-8 payloads', async () => {
+  const blank = uint(0);
+  const invalidUtf8 = word('ff'.repeat(32));
+  for (const [logIndex, data, removed] of [
+    [0, blank, false],
+    [1, blank, false],
+    [2, bytes32Text('wiggles'), true],
+    [3, invalidUtf8, false],
+  ]) {
+    const supplied = log(CONTRACTS.rescue, [TOPICS.catNamed, bytes5Value(catId)], data, { logIndex, removed });
+    const result = await decodeMooncatEvent({ contract: CONTRACTS.rescue, log: supplied });
+    assert.equal(result.decoded.catName, data);
+    assert.deepEqual(result.rawLog, supplied);
+  }
+});
+
 test('decodes Acclimation token IDs with their contract-scoped annotation', async () => {
   const result = await decodeMooncatEvent({
     contract: CONTRACTS.acclimated,

@@ -483,7 +483,7 @@
       ],
       "sizeMetrics": {
         "fileCount": 3,
-        "estimatedByteCount": 27346,
+        "estimatedByteCount": 27489,
         "files": [
           {
             "path": "data/mooncat-population/manifest.json",
@@ -491,7 +491,7 @@
           },
           {
             "path": "docs/mooncat-population-index.md",
-            "bytes": 7836
+            "bytes": 7979
           },
           {
             "path": "scripts/query-mooncats.py",
@@ -575,7 +575,7 @@
       ],
       "sizeMetrics": {
         "fileCount": 4,
-        "estimatedByteCount": 30508,
+        "estimatedByteCount": 30651,
         "files": [
           {
             "path": "data/mooncat-population/manifest.json",
@@ -583,7 +583,7 @@
           },
           {
             "path": "docs/mooncat-population-index.md",
-            "bytes": 7836
+            "bytes": 7979
           },
           {
             "path": "scripts/import-name-index-snapshot.py",
@@ -1739,7 +1739,7 @@
       ],
       "sizeMetrics": {
         "fileCount": 4,
-        "estimatedByteCount": 153122,
+        "estimatedByteCount": 153490,
         "files": [
           {
             "path": "data/agent-query-cases.json",
@@ -1751,11 +1751,11 @@
           },
           {
             "path": "data/agent-index.json",
-            "bytes": 35747
+            "bytes": 35895
           },
           {
             "path": "data/task-recipes.json",
-            "bytes": 68355
+            "bytes": 68575
           }
         ],
         "softFileLimit": 7,
@@ -2124,7 +2124,7 @@
       ],
       "sizeMetrics": {
         "fileCount": 3,
-        "estimatedByteCount": 19287,
+        "estimatedByteCount": 19412,
         "files": [
           {
             "path": "data/name-index-integration.json",
@@ -2132,7 +2132,7 @@
           },
           {
             "path": "docs/name-index-integration.md",
-            "bytes": 4415
+            "bytes": 4540
           },
           {
             "path": "data/mooncat-naming.json",
@@ -2303,7 +2303,7 @@
       ],
       "sizeMetrics": {
         "fileCount": 4,
-        "estimatedByteCount": 96097,
+        "estimatedByteCount": 96220,
         "files": [
           {
             "path": "data/contract-registry.json",
@@ -2311,7 +2311,7 @@
           },
           {
             "path": "docs/contract-abi-event-registry.md",
-            "bytes": 6511
+            "bytes": 6634
           },
           {
             "path": "data/abi-registry/mooncatAccessories.json",
@@ -2395,7 +2395,7 @@
       ],
       "sizeMetrics": {
         "fileCount": 4,
-        "estimatedByteCount": 65158,
+        "estimatedByteCount": 65281,
         "files": [
           {
             "path": "data/event-registry.json",
@@ -2403,7 +2403,7 @@
           },
           {
             "path": "docs/contract-abi-event-registry.md",
-            "bytes": 6511
+            "bytes": 6634
           },
           {
             "path": "scripts/query-contract-events.py",
@@ -2491,7 +2491,7 @@
       ],
       "sizeMetrics": {
         "fileCount": 5,
-        "estimatedByteCount": 89307,
+        "estimatedByteCount": 89430,
         "files": [
           {
             "path": "data/event-indexer-recipes.json",
@@ -2503,7 +2503,7 @@
           },
           {
             "path": "docs/contract-abi-event-registry.md",
-            "bytes": 6511
+            "bytes": 6634
           },
           {
             "path": "data/contract-registry.json",
@@ -2600,7 +2600,7 @@
       ],
       "sizeMetrics": {
         "fileCount": 6,
-        "estimatedByteCount": 36203,
+        "estimatedByteCount": 36346,
         "files": [
           {
             "path": "data/mooncat-population/manifest.json",
@@ -2608,7 +2608,7 @@
           },
           {
             "path": "docs/mooncat-population-index.md",
-            "bytes": 7836
+            "bytes": 7979
           },
           {
             "path": "docs/identifier-verification.md",
@@ -2720,7 +2720,7 @@
       ],
       "sizeMetrics": {
         "fileCount": 6,
-        "estimatedByteCount": 96339,
+        "estimatedByteCount": 97121,
         "files": [
           {
             "path": "data/event-registry.json",
@@ -2728,7 +2728,7 @@
           },
           {
             "path": "docs/contract-abi-event-registry.md",
-            "bytes": 6511
+            "bytes": 6634
           },
           {
             "path": "data/contract-registry.json",
@@ -2744,7 +2744,7 @@
           },
           {
             "path": "examples/mooncat-event-decoder/decode-mooncat-event.test.mjs",
-            "bytes": 9602
+            "bytes": 10261
           }
         ],
         "softFileLimit": 7,

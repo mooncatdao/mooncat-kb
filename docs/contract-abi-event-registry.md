@@ -46,6 +46,8 @@ Generic `Transfer`, `Approval`, `ApprovalForAll`, ERC-998 child events, pause ev
 
 An event is historical evidence, not a current-state assertion. Recipes therefore name corroborating read surfaces and require reorg-safe, idempotent indexing when a consumer later adds authorized RPC access.
 
+Use the [naming evidence table](mooncat-naming.md#naming-evidence-decisions) for finality, replay and storage inferences.
+
 The naming recipe preserves the all-zero `CatNamed` edge case: the event may emit while `catNames` remains zero, so event presence is not equivalent to a current name or consumed naming state. Use `data/name-index-integration.json` for the reviewed revision-bounded finalized history/current-name artifacts; direct log ingestion is appropriate only for a separately authorized independent history build or audit. The registry does not vendor `events.jsonl`.
 
 The accessory ABI has exact lifecycle events for definition creation and management plus purchase/application. It has no dedicated event for every `alterAccessory` palette or z-index mutation, so event-only reconstruction cannot prove complete current wear state.
