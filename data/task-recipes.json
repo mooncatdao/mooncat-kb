@@ -999,13 +999,13 @@
         "scripts/validate-mooncat-names.py"
       ],
       "steps": [
-        "Classify the question as storage semantics, event, snapshot, display/moderation, CatNamer, or live state.",
+        "Use the naming evidence table in docs/mooncat-naming.md to distinguish persistence from a fresh read. Classify the question as storage semantics, event, snapshot, display/moderation, CatNamer, or live state.",
     "For events, preserve raw bytes32 first; use transactionHash plus logIndex identity and blockNumber/transactionIndex/logIndex ordering.",
         "For optional API ingestion, use only documented GET /events vocabulary; do not infer availability, coverage, ordering, response semantics, or current state.",
         "Classify all-zero name events as no persistent storage effect and do not infer a current name from event presence.",
         "Use a separately documented lookup before enriching bytes5 catId to rescueOrder.",
         "For an authorized snapshot refresh, run the generator and dedicated validator; do not hand-edit records or upstream reference inputs.",
-        "Stop and request live chain/indexer evidence for current storage, ownership, offer eligibility, complete history, or event counts."
+        "Use reviewed finalized metadata for bounded totals and the appropriate finalized artifacts for history or order. Check coverage for absence, totals, ordering and exhaustive history. A trusted matched finalized nonzero supports persistence without replay."
       ],
       "outputs": [
         "source-bounded naming/storage answer",
@@ -1014,11 +1014,11 @@
       ],
       "guardrails": [
         "Do not normalize invalid bytes into a replacement-character name or discard raw bytes during moderation/display work.",
-        "Do not claim duplicate-name prevention, CatNamer-owned canonical storage, or an event-derived current name.",
+        "Do not claim duplicate-name prevention, CatNamer-owned canonical storage, or a fresh storage observation from logs.",
         "Do not promote unverified repeated-empty-name-event claims into canonical facts."
       ],
       "stopConditions": [
-        "Stop if a request requires current catNames storage, current ownership/adoption-offer status, a complete historical event count, or live display availability without separately authorized verification.",
+        "Stop for separately authorized verification if a fresh storage observation, current ownership or offer status, live display availability, or evidence beyond reviewed coverage is required.",
         "Stop if a requested CatNamer behavior exceeds the documented adjacent helper boundary and needs full source/ABI or live-state review."
       ]
     },

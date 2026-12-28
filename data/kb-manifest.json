@@ -1889,8 +1889,8 @@
       "statuses": [
         "generated"
       ],
-      "sizeBytes": 104930,
-      "sha256": "9c43a688620758410f658e7bad4ad269f87c1d7fc6f976b02d3c85529d970140",
+      "sizeBytes": 104931,
+      "sha256": "0d1ac1448f9b90ee100689671078f8d989ffd444c7b6e743dbd02ab1362d0603",
       "agentRoutes": [
         "use-agent-context-packs"
       ],
@@ -1917,8 +1917,8 @@
       "statuses": [
         "curated"
       ],
-      "sizeBytes": 35747,
-      "sha256": "898dd23d1e44b9a3ed9449c6795441170750f6bbb8ee70b42f9e963954db5386",
+      "sizeBytes": 35895,
+      "sha256": "df72760d9dbd6fb2cdf8f03d3985d56b9dbfeabf9a07aae0c3cfdfc02a6c6233",
       "agentRoutes": [
         "review-kb-gaps",
         "use-agent-context-packs",
@@ -6566,8 +6566,8 @@
       "statuses": [
         "curated"
       ],
-      "sizeBytes": 68355,
-      "sha256": "2c68aef1a9b87188f51eb6f676b7dc2fdf35b7271e1eb602b8218e00946fa691",
+      "sizeBytes": 68575,
+      "sha256": "d26de451b0fe1208a72a4c0517975fb8e869ae3737324a61165d15002573227f",
       "agentRoutes": [
         "review-kb-gaps",
         "use-agent-context-packs",
@@ -7240,8 +7240,8 @@
         "curated",
         "doc"
       ],
-      "sizeBytes": 6511,
-      "sha256": "849e833e8af8bc4d13dd1fdbd410e41d098afec33bddd4278369ad2831c54df4",
+      "sizeBytes": 6634,
+      "sha256": "eb4f22b6a0b9aae50aefcff68a6e1079443fe37be71e180103d791377bd690b3",
       "agentRoutes": [
         "look-up-contract-abi",
         "plan-contract-event-indexer",
@@ -7685,8 +7685,8 @@
         "curated",
         "doc"
       ],
-      "sizeBytes": 7286,
-      "sha256": "ce8ec0f72ec41f7cc6115bfa87ebd9dcea0ec0f7ea4079f316439ba8f8bb7de7",
+      "sizeBytes": 12084,
+      "sha256": "2316114dab2b68909b7309ea2e1c9fb36f96174904279a0db9d5cbc48320c05a",
       "agentRoutes": [
         "review-mooncat-naming",
         "use-maintained-name-index"
@@ -7713,8 +7713,8 @@
         "curated",
         "doc"
       ],
-      "sizeBytes": 7836,
-      "sha256": "77c97783c70c20c6929071c3d3eb26a3b024f710fbba218129d7f4c2d995e099",
+      "sizeBytes": 7979,
+      "sha256": "b65a463432e9b90dfce7eaac704775d5d2a0695f25a9211cae851d56db63c150",
       "agentRoutes": [
         "query-mooncat-population"
       ],
@@ -7816,8 +7816,8 @@
         "curated",
         "doc"
       ],
-      "sizeBytes": 4415,
-      "sha256": "c423d9347d50f75108a4e682cfd13948e5aef6b676d1d89046f928d5d79f3552",
+      "sizeBytes": 4540,
+      "sha256": "0e787b5dc633254d049d49185a05425fe5b3472e780de955cea381f42faa1b09",
       "agentRoutes": [
         "use-maintained-name-index"
       ],
@@ -8211,8 +8211,8 @@
         "curated",
         "example"
       ],
-      "sizeBytes": 9602,
-      "sha256": "67b28c45f0227f00ed964548f42f7296dfbe7dc038c08a430bef650e0417529c",
+      "sizeBytes": 10261,
+      "sha256": "c12e1b22949e18b49d70cd5732c75b5f3838dd978bed2681ac8de9fba99407b0",
       "agentRoutes": [
         "query-contract-events"
       ],
@@ -9361,8 +9361,8 @@
         "curated",
         "script"
       ],
-      "sizeBytes": 10305,
-      "sha256": "204efcb68b94b3e34df27f6b1545bfb501ebe25d46cae5388e0feb0cfd04e975",
+      "sizeBytes": 12269,
+      "sha256": "9b2830e41d5d6dd61bb8f12501040d649c33f6f28ef266d8f2fee642e5b09e7a",
       "agentRoutes": [
         "query-mooncat-population"
       ],

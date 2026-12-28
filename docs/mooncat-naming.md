@@ -33,10 +33,38 @@ zero. It therefore does not consume the one-time naming state and repeated
 zero-name events remain possible. Event presence alone is not a current-name
 proof.
 
+## Naming evidence decisions
+
+Apply the [original write rules](../data/mooncat-naming.json#L41-L52) and
+[finalized index rules](../data/name-index-integration.json#L65-L91) together.
+First match chain, original contract address and bytes5 cat ID. Verify any
+rescue-order mapping, source revision, integrity and canonical finality.
+If identity is unresolved, give only the conditional rule. Check coverage
+for absence, totals, ordering and exhaustive history. One trusted positive
+can establish persistence independently of unrelated history.
+The examples below are hypothetical. Nonzero means any set bit in the
+correctly decoded stored bytes32, even if display text is missing or redacted.
+
+| Evidence or question | Supported conclusion | Limit and next check |
+| --- | --- | --- |
+| Trusted finalized storage, index record or [authenticated finalized log](#event-consumer-record) establishing a nonzero value | The same raw value persists under unchanged original semantics because the zero gate cannot reopen. | Cite the evidence boundary. No replay or fresh read is needed for persistence. For a fresh observation, separately verify `catNames` at a stated block. |
+| Trusted zero `catNames` read at block B | Storage was zero at B. | A later write can change it. Verify ownership and offer status separately for eligibility. |
+| Population `name: null` at one pin, successful finalized write later | The later value can fill the gap. | The earlier null cannot establish present absence. Check the later revision and raw record. |
+| Missing cat in a complete finalized nonblank list | No successful name recorded through that cutoff. | Confirm inclusion rules and lookup key before drawing even this bounded conclusion. Check newer coverage for later writes. |
+| Unavailable, filtered or incomplete source | Status unknown from that lookup. | Recover the relevant artifact or verify storage. Do not substitute zero. |
+| One or several distinct canonical all-zero events | Each leaves storage zero and allows another attempt subject to ownership and offer checks. | Retain each event once. Check for later success before inferring continued absence. |
+| Provisional nonzero log removed by a reorg | No enduring write established by that log. | Roll back its effects and check the replacement branch for finalized evidence. |
+| Subsequent canonical finalized nonzero after zeros or a discarded attempt | Apply the persistence rule to that success alone. | Exclude blanks and orphaned logs from successful naming order. |
+| Named count or newest success in the pin | Use the [pinned inputs](mooncat-population-index.md#finalized-naming-snapshot) for the metadata named-cat count or maximum canonical position among detailed successes. | Cite the revision. Metadata gives a scan start but no end block or hash. The last success cannot establish that endpoint. |
+| Current named count | A complete finalized snapshot counts distinct successfully named cats through its cutoff. The set can grow. | Verify coverage through the requested head and report finality lag. Event totals and visible strings cannot answer this. |
+| Newest naming now | In a covered window, take the last successful write in canonical order below. Later successes can change the leader. | State window and cutoff. Break timestamp ties by chain position. For newest overall verify the entire suffix through the target, extending backward if no success appears. |
+| Conflicting payloads at one canonical identity, a second finalized success for one cat (even identical bytes), a later zero event or disappearance across comparable complete pins | Suspend the conclusion and investigate the invariant violation. | Recheck identity, revisions, hashes for corruption, raw decoding, branch and finality against trusted evidence. Never prefer a later file by default. |
+
 ## Event-consumer record
 
 Persist an event record with at least:
 
+- `chainId`, `blockHash`, finality and removal status for branch tracking;
 - `contractAddress`, `catId`, and raw `catName`/`nameRaw` as bytes32 hex;
 - a `decodeStatus` and an optional decoded display string;
 - `transactionHash` and `logIndex` as the event identity;
@@ -49,10 +77,23 @@ on-chain name. UTF-8 decoding and platform moderation are presentation layers:
 the official documentation describes invalid-byte handling and off-chain
 redaction, while the original contract retains the underlying bytes.
 
-Consumers that track logs should checkpoint a finalized position, tolerate
-reorg removal/replay, and only promote sufficiently confirmed logs to a final
-history view. A log is identified by transaction hash plus log index, not by
-cat ID or name text. No complete historical log set is checked in here.
+An ABI describes log shape. Even a fabricated payload can decode. For a
+supplied log, use trusted receipt evidence to match the successful transaction
+hash and position in the correct chain and block hash, then verify the exact
+emitter, topics and data at the block-wide log index. Check that the block
+is canonical and finalized before applying the original store-before-emit
+rule. A trusted finalized index record can establish the write independently.
+Reconstruction is distinct from a storage read. The event omits the caller. Index `namer`
+identifies the transaction sender, which may differ from the immediate
+contract caller, beneficial owner or human chooser.
+
+Within chain and contract scope, track block hashes, undo removed logs,
+deduplicate by transaction hash plus log index on the surviving branch and
+replay from a finalized checkpoint. Sort numerically by block number, then
+transaction index, then log index. A global one-based `namedOrder` requires
+the complete successful prefix or a trusted prior rank and gap-free updates.
+For exhaustive history include blanks from the reviewed scan boundary through
+the stated cutoff. The local population pin omits that ledger.
 
 ## Preferred API event ingestion (optional)
 
@@ -86,11 +127,11 @@ must not invent the conversion from the bytes alone.
 
 For a revision-bounded finalized name, canonical finalized history, naming
 order/year, namer, or blank-event history, prefer the reviewed MoonCatDAO
-name-index integration and its finalized artifacts. Current `catNames` storage,
-current ownership/offer eligibility, a newer-than-reviewed name-index revision,
-current named counts, and a live complete event count require separately
-authorized verification. The official named-MoonCats page is a current display
-surface, not a timeless canonical population count.
+name-index integration and its finalized artifacts. Reviewed metadata can
+answer bounded totals even when the local pin lacks individual events.
+Seek separate authorization for a fresh storage observation, current ownership
+or offer eligibility, or coverage beyond the available reviewed evidence.
+The official named-MoonCats page shows a display count that can change.
 
 ## Checked-in naming snapshot
 

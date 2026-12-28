@@ -23,7 +23,7 @@ Each compact row contains:
 - derived `color.key`, `color.label` and `color.kind`;
 - canonical-derived rescue/history bucket keys;
 - community-curated character-category keys; and
-- a detailed finalized name-index record, or `null` when unnamed.
+- a detailed finalized name-index record, or `null` when absent from the pinned list.
 
 Field-group provenance and trust are stored once in the manifest instead of
 being repeated on every row. The existing 64-row
@@ -150,6 +150,8 @@ to JSON output.
 Static source inputs change only through a deliberate source review and
 regeneration. Finalized nonblank names are immutable per cat, but the named
 population grows monotonically and therefore has an explicit pinned revision.
+Use the [naming evidence table](mooncat-naming.md#naming-evidence-decisions)
+for pinned values, nulls, counts and ranking.
 The index excludes current ownership, balances, accessory ownership/wear,
 marketplaces, prices, sales, bids, live API/RPC/chain state, provisional names,
 and complete `CatNamed` history.

@@ -39,6 +39,9 @@ The `*-live.json` files, `data/pending-events.json`, and
 removed, or replaced, so they are not canonical static state. Do not use them
 as the source for a canonical generated population artifact.
 
+See the [naming evidence table](mooncat-naming.md#naming-evidence-decisions)
+for persistence, absence and freshness checks.
+
 Blank `CatNamed` attempts are different from successful names. An all-zero
 `bytes32` event remains in `data/events.jsonl`, but it does not consume the
 one-time naming state and produces no current-name record. A nonzero finalized

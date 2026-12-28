@@ -226,7 +226,7 @@
         "Use scripts/query-mooncats.py for exact catId/rescueOrder lookup and multi-field filters without loading raw sources or every shard into agent context.",
         "Match --color against color.key (sky-blue) or color.label (Sky Blue) and --hue-name against traits.hueName (skyblue). Both use case-insensitive exact matching.",
         "Treat color labels as derived metadata, rescue buckets as canonical-derived, and character categories as community-curated.",
-        "Finalized names are pinned monotonic enrichment at the manifest revision; provisional/live naming and newer chain state are excluded.",
+        "See the naming evidence table in docs/mooncat-naming.md. Finalized names are pinned monotonic enrichment at the manifest revision; provisional/live naming and newer chain state are excluded.",
         "Use the validation report through the manifest for exhaustive mismatch counts; do not silently normalize LibMoonCat/source disagreements."
       ]
     },
@@ -644,7 +644,7 @@
         "Treat CatNamed history, zero-name events, current catNames storage, display moderation, and the checked-in snapshot as separate evidence layers.",
         "For maintained finalized current-name or history questions, route to use-maintained-name-index rather than presenting data/mooncat-names.json as current.",
         "Use data/api-endpoints.json only for the documented optional /events request surface; it does not prove current API availability, event completeness, ordering, response freshness, or chain state.",
-        "Stop for separately authorized live verification when a request needs current storage, ownership, offer state, or live state beyond a reviewed finalized name-index revision."
+        "Infer persistence from a trusted matched finalized nonzero under unchanged semantics. Seek separately authorized verification for fresh reads, current ownership or offers, or claims beyond reviewed coverage."
       ]
     },
     {
@@ -725,7 +725,7 @@
       "notes": [
         "Use the canonical signature and ordered indexed flags exactly; topic0 is Ethereum Keccak-256, not NIST SHA3-256.",
         "Keep generic ERC events and their token IDs contract-scoped instead of treating every tokenId as rescueOrder.",
-        "CatNamed does not imply current name state; an all-zero bytes32 may emit without consuming storage."
+        "See the naming evidence table in docs/mooncat-naming.md. CatNamed does not imply current name state; an all-zero bytes32 may emit without consuming storage."
       ]
     },
     {
