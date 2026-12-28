@@ -483,7 +483,7 @@
       ],
       "sizeMetrics": {
         "fileCount": 3,
-        "estimatedByteCount": 25607,
+        "estimatedByteCount": 27346,
         "files": [
           {
             "path": "data/mooncat-population/manifest.json",
@@ -491,7 +491,7 @@
           },
           {
             "path": "docs/mooncat-population-index.md",
-            "bytes": 6097
+            "bytes": 7836
           },
           {
             "path": "scripts/query-mooncats.py",
@@ -575,7 +575,7 @@
       ],
       "sizeMetrics": {
         "fileCount": 4,
-        "estimatedByteCount": 28769,
+        "estimatedByteCount": 30508,
         "files": [
           {
             "path": "data/mooncat-population/manifest.json",
@@ -583,7 +583,7 @@
           },
           {
             "path": "docs/mooncat-population-index.md",
-            "bytes": 6097
+            "bytes": 7836
           },
           {
             "path": "scripts/import-name-index-snapshot.py",
@@ -657,7 +657,7 @@
       ],
       "sizeMetrics": {
         "fileCount": 3,
-        "estimatedByteCount": 48913,
+        "estimatedByteCount": 50790,
         "files": [
           {
             "path": "data/color-classification.json",
@@ -665,7 +665,7 @@
           },
           {
             "path": "docs/color-classification.md",
-            "bytes": 3230
+            "bytes": 5107
           },
           {
             "path": "data/color-hues.json",
@@ -1739,7 +1739,7 @@
       ],
       "sizeMetrics": {
         "fileCount": 4,
-        "estimatedByteCount": 152736,
+        "estimatedByteCount": 153122,
         "files": [
           {
             "path": "data/agent-query-cases.json",
@@ -1751,7 +1751,7 @@
           },
           {
             "path": "data/agent-index.json",
-            "bytes": 35361
+            "bytes": 35747
           },
           {
             "path": "data/task-recipes.json",
@@ -2600,7 +2600,7 @@
       ],
       "sizeMetrics": {
         "fileCount": 6,
-        "estimatedByteCount": 34464,
+        "estimatedByteCount": 36203,
         "files": [
           {
             "path": "data/mooncat-population/manifest.json",
@@ -2608,7 +2608,7 @@
           },
           {
             "path": "docs/mooncat-population-index.md",
-            "bytes": 6097
+            "bytes": 7836
           },
           {
             "path": "docs/identifier-verification.md",

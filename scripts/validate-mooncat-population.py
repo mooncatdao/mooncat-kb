@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import subprocess
 import sys
 from collections import Counter, defaultdict
 
@@ -30,6 +31,62 @@ from mooncat_population_lib import (
 
 def fail(message: str) -> None:
     raise PopulationError(message)
+
+
+def query_identities(option: str, value: str) -> set[tuple[int, str]]:
+    script = POPULATION_DIR.parents[1] / "scripts/query-mooncats.py"
+    output = subprocess.check_output([
+        sys.executable, str(script), option, value, "--json", "--limit", str(POPULATION_COUNT),
+    ])
+    payload = json.loads(output)
+    identities = {(row["rescueOrder"], row["catId"]) for row in payload["results"]}
+    if len(identities) != payload["count"] or len(identities) != payload["returned"]:
+        fail(f"incomplete or duplicate results for {option} {value}")
+    return identities
+
+
+def check_color_examples(rows: list[dict], policy: dict) -> None:
+    sample = read_json(POPULATION_DIR.parent / "mooncat-visual-traits.sample.json")
+    fixture = {row["rescueOrder"]: row for row in sample["rows"]}
+    for order, hue, pale in [(1, 200, False), (7672, 225, True)]:
+        example, row = fixture[order], rows[order]
+        if example["catId"] != row["catId"] or "colorClassification" in row or "color" in example:
+            fail(f"fixture/population identity or color path mismatch at {order}")
+        for traits in (example["visualTraits"], row["traits"]):
+            if (traits["hueInt"], traits["hueName"], traits["pale"]) != (hue, "skyblue", pale):
+                fail(f"raw Sky Blue example changed at {order}")
+        derived = example["colorClassification"]
+        if derived["baseBucket"] != "sky-blue" or derived["label"] != "Sky Blue":
+            fail(f"fixture Sky Blue classification mismatch at {order}")
+        if derived["modifiers"] != {"pale": pale, "genesis": False, "paletteOrientation": "not-classified"}:
+            fail(f"fixture modifier mismatch at {order}")
+        if row["color"] != {"key": "sky-blue", "label": "Sky Blue", "kind": "circular-hue"}:
+            fail(f"population Sky Blue classification mismatch at {order}")
+
+    expected = {(row["rescueOrder"], row["catId"]) for row in rows if row["color"]["key"] == "sky-blue"}
+    raw = {(row["rescueOrder"], row["catId"]) for row in rows if row["traits"]["hueName"] == "skyblue"}
+    if len(expected) != 2217 or expected != raw:
+        fail("review Sky Blue examples against the pinned population")
+    for value in ("sky-blue", "SkY-BlUe", "sky blue", "Sky Blue", "sKy bLuE"):
+        if query_identities("--color", value) != expected:
+            fail(f"derived color filter mismatch for {value}")
+    for value in ("skyblue", "skyBlue"):
+        if query_identities("--hue-name", value) != raw or query_identities("--color", value):
+            fail(f"compact hue filter mismatch for {value}")
+    if query_identities("--hue-name", "sky blue"):
+        fail("raw hue filter accepted a display label")
+
+    for hue, name in [(1000, "black"), (2000, "white")]:
+        source = next(row for row in rows if row["traits"]["hueInt"] == hue)
+        if source["color"] != {"key": f"genesis-{name}", "label": name.title(), "kind": "genesis-special"}:
+            fail(f"wrong Genesis classification for {hue}")
+        for genesis, spelling in [(False, name), (True, "white" if name == "black" else "black")]:
+            inconsistent = {**source["traits"], "rescueOrder": source["rescueOrder"], "hueName": spelling}
+            try:
+                classify_color(inconsistent, genesis, policy)
+            except PopulationError:
+                continue
+            fail(f"classified inconsistent sentinel {hue}, {spelling}, genesis={genesis}")
 
 
 def main() -> int:
@@ -122,6 +179,7 @@ def main() -> int:
     if report["colors"]["counts"] != dict(sorted(color_counts.items())):
         fail("validation report color counts are stale")
 
+    check_color_examples(rows, policy)
     _, js_report = compute_js_validation(source_rows)
     if report.get("javascriptChecks") != js_report:
         fail("committed exhaustive JavaScript mismatch report is stale")
