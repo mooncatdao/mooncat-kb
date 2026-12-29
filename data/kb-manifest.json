@@ -1890,7 +1890,7 @@
         "generated"
       ],
       "sizeBytes": 104931,
-      "sha256": "0271290c56a5fcbb2e8f672172ba01e27fc095708e2618154a8a57e49d4e85db",
+      "sha256": "7169bd4be41de2b374816e343863cde6fe4947392b30fa63636d4d8566015fd9",
       "agentRoutes": [
         "use-agent-context-packs"
       ],
@@ -2269,8 +2269,8 @@
       "statuses": [
         "curated"
       ],
-      "sizeBytes": 24476,
-      "sha256": "c14338fd161bed128d50d9da7ae25377d9b135eea5e38cc1fbc01cf0d77e6f56",
+      "sizeBytes": 24720,
+      "sha256": "bbf2e9b5ebe14ac3d1a179658eece6b8ee9e767a17bf73dbd6555e52c3fc8213",
       "agentRoutes": [
         "look-up-contract-abi",
         "look-up-contracts",
@@ -7270,8 +7270,8 @@
         "curated",
         "doc"
       ],
-      "sizeBytes": 11371,
-      "sha256": "c0ac5d85c1b39078d1123edb47d5bca6baea06be389b61f7eac2e127398ede71",
+      "sizeBytes": 14512,
+      "sha256": "c8f5bd950f33fbfc8f95ac4c2b8642f58f23a33e5f89daa2f994a78c60f17219",
       "agentRoutes": [
         "look-up-contracts"
       ],

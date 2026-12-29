@@ -61,7 +61,25 @@ The original MoonCatRescue source exposes a public `rescueOrder` array that maps
 - MoonCatAccessories: separate on-chain definition, management, eligibility, sale/assignment, rescue-order ownership, and mutable wear-state contract. Compact lifecycle internals are documented in `docs/mooncat-accessories.md` and `data/mooncat-accessories-internals.json`.
 - MoonCatsWrapped: historical unofficial ERC-721 wrapper surface with `wrap(bytes5)`, `unwrap(uint256)`, and public cat-ID/token-ID mappings. Compact identifier behavior is documented in `docs/older-wrapper-contracts.md` and `data/older-wrapper-internals.json`.
 
-These are role/function-level summaries only. Detailed derivation logic and output data remain out of scope until specifically reviewed.
+Follow `choose-contract-surface` in order. Select a key in [contract surfaces](../data/contract-surfaces.json), check the address and status in [contracts](../data/contracts.json), then check [identifier conventions](../data/identifier-conventions.json) before translating IDs. Follow the record’s `sourceRefs` in [sources](../data/sources.json) for provenance.
+
+Treat `usefulLookups` as discovery hints. The Acclimated identifier review cites `_wrap(address _owner, uint256 _tokenId)` for minting semantics. The [MoonCatAcclimator ABI](../data/abi-registry/acclimatedMoonCats.json) lists `wrap(uint256)` and omits `_wrap`. The [accessory lifecycle review](../data/mooncat-accessories-internals.json) groups `isEligible` under eligibility and `discontinueAccessory` under management. The [MoonCatAccessories ABI](../data/abi-registry/mooncatAccessories.json) gives `isEligible(uint256,uint256)` (rescue order, accessory ID) returning `bool` and `discontinueAccessory(uint256)` with no return value.
+
+### Pinned materialization outputs
+
+The [parity boundaries](../data/materialization-internals.json#L36-L54) distinguish reviewed capabilities from observations at Ethereum mainnet block `25798234`. See [verified surfaces](onchain-materialization.md#verified-surfaces) for comparisons and [full sweep and outputs](onchain-materialization.md#full-sweep-and-outputs) for stored evidence.
+
+| Role | Output | Pinned evidence |
+| --- | --- | --- |
+| MoonCatTraits identity and traits | `catIdOf(uint256)` returns a bytes5 cat ID. Both `kTraitsOf` overloads return two booleans and four uint8 fields. | 25,440 rescue orders |
+| MoonCatColors palette, hue and glow color | `colorsOf` returns `uint8[24]`, `hueIntOf` returns `uint16`, and `glowOf` returns `uint8[3]` RGB. | Both identifier forms for 25,440 cats. See the [first color row](../data/onchain-materialization/shards/colors/00000-00999.json#L12-L75). |
+| MoonCatSVGs explicit glow | `imageOf(bytes5,bool)` and `imageOf(uint256,bool)` return SVG strings. | Explicit false had equal overload bytes and parser-structure passes for all 25,440 cats. The 48 representatives also had byte-identical explicit-true overloads. |
+| MoonCatSVGs default glow | `imageOf(bytes5)` and `imageOf(uint256)` return SVG strings. | Only 48 representatives compared default output with explicit modes and the MoonCatRescue `catOwners(bytes5)` condition. |
+| MoonCatAccessories and MoonCatAccessoryImages | Definition and wear records feed accessory composition. | Accessories were not requested. |
+
+For each of the 48 representatives, the verifier checked whether all colors used in the cell-normalized SVG from `imageOf(bytes5,bool)` with glow set to `false` belonged to the RGB triples returned by `colorsOf(bytes5)`. All 48 subset checks passed. The exhaustive sweep omitted this check.
+
+SVG records retain UTF-8 byte length, SHA-256 and Ethereum Keccak-256 digests. Structural agreement alone cannot establish byte equality. Only false assertions and `failed` comparisons count as definite mismatches. Track `incomparable` and `not-evaluated` separately. All three exhaustive surfaces recorded zero definite mismatches. The snapshot establishes neither source/compiler equivalence nor current ownership, glow, wear state or service behavior.
 
 ## Exact ABI and Event Registry
 
