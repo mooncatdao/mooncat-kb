@@ -573,7 +573,7 @@
     "This file is a compact routing index, not canonical contract data; canonical address records remain in data/contracts.json.",
     "Exact address-matched ABI/event artifacts are maintained in the separate contract/event registry; this compact router does not duplicate them, Solidity source, bytecode, constructor args, storage layout, CIDs, or current state.",
     "No new contract addresses or unregistered sourceRefs are introduced.",
-    "Function names are limited to names already summarized in data/contracts.json and docs/contracts.md.",
+    "usefulLookups are discovery hints and may include source helpers such as _wrap (data/identifier-conventions.json) or names from focused reviews such as isEligible and discontinueAccessory (data/mooncat-accessories-internals.json). Verify callable signatures against the address-matched ABI in data/abi-registry/ via data/contract-registry.json.",
     "Check data/sources.json and sourceRefs before relying on non-obvious contract claims."
   ],
   "todos": [

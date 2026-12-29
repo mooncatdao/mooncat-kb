@@ -987,11 +987,11 @@
       ],
       "sizeMetrics": {
         "fileCount": 5,
-        "estimatedByteCount": 73498,
+        "estimatedByteCount": 76883,
         "files": [
           {
             "path": "data/contract-surfaces.json",
-            "bytes": 24476
+            "bytes": 24720
           },
           {
             "path": "data/contracts.json",
@@ -1003,7 +1003,7 @@
           },
           {
             "path": "docs/contracts.md",
-            "bytes": 11371
+            "bytes": 14512
           },
           {
             "path": "data/mooncat-svg-internals.json",
