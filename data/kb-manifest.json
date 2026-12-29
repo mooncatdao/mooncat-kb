@@ -1890,7 +1890,7 @@
         "generated"
       ],
       "sizeBytes": 104931,
-      "sha256": "0d1ac1448f9b90ee100689671078f8d989ffd444c7b6e743dbd02ab1362d0603",
+      "sha256": "0271290c56a5fcbb2e8f672172ba01e27fc095708e2618154a8a57e49d4e85db",
       "agentRoutes": [
         "use-agent-context-packs"
       ],
@@ -6414,8 +6414,8 @@
       "statuses": [
         "curated"
       ],
-      "sizeBytes": 14722,
-      "sha256": "e77d01750b2ab7941762df7dcb288df7d86883085ebe1759ba31d08a9065f624",
+      "sizeBytes": 16289,
+      "sha256": "7bab13bbf89ab6ec798e68e59dd75afdaa3682ad608fed4d8da94a4589220347",
       "agentRoutes": [
         "understand-rescue-mining"
       ],
@@ -6633,7 +6633,7 @@
         "curated"
       ],
       "sizeBytes": 25615,
-      "sha256": "588ea48007a324c5b6a0382e84b6cbf12a98942b55cf58a1b2b6eb610a8a4064",
+      "sha256": "af775e86d4e16c508781e4f404af80ea7fa946e9fd018f08b83608f31ccfce58",
       "agentRoutes": [
         "check-source-provenance",
         "review-upstream-snapshot-provenance",
@@ -7995,8 +7995,8 @@
         "curated",
         "doc"
       ],
-      "sizeBytes": 7603,
-      "sha256": "ef5d2e1a58276ac6e6995f595186a4c59affb929ca54f75bb594c3504a2b56c9",
+      "sizeBytes": 9586,
+      "sha256": "1741e8cbc7d27f893e6e3cb286982cfe2667506e620470ecd0981586d71cad26",
       "agentRoutes": [
         "understand-rescue-mining"
       ],

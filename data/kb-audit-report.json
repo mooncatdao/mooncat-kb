@@ -7,7 +7,7 @@
       "command": "python scripts/validate-kb-manifest-exclusions.py",
       "required": true,
       "exitStatus": 0,
-      "outputSummary": ".... ---------------------------------------------------------------------- Ran 4 tests in 0.020s OK"
+      "outputSummary": ".... ---------------------------------------------------------------------- Ran 4 tests in 0.023s OK"
     },
     {
       "command": "python scripts/generate-agent-context-packs.py --check",
@@ -67,7 +67,7 @@
       "command": "python scripts/validate-kb.py",
       "required": true,
       "exitStatus": 0,
-      "outputSummary": "MoonCat KB validation Repo root: . JSON files checked: 51 Required file references checked: 638 sourceRefs checked: 1218 relatedFiles checked: 290 Character/Genesis membership arrays checked: 16 Release semantic invariants checked: 13 Warnings: 0 Errors: 0"
+      "outputSummary": "MoonCat KB validation Repo root: . JSON files checked: 51 Required file references checked: 638 sourceRefs checked: 1218 relatedFiles checked: 291 Character/Genesis membership arrays checked: 16 Release semantic invariants checked: 13 Warnings: 0 Errors: 0"
     },
     {
       "command": "python scripts/validate-agent-routing.py",
@@ -145,7 +145,7 @@
       "command": "python scripts/validate-adr-snapshot-inventory.py",
       "required": true,
       "exitStatus": 0,
-      "outputSummary": "......... ---------------------------------------------------------------------- Ran 9 tests in 0.083s OK"
+      "outputSummary": "......... ---------------------------------------------------------------------- Ran 9 tests in 0.185s OK"
     },
     {
       "command": "python scripts/validate-chainstation-surfaces.py",
@@ -176,7 +176,7 @@
     "requiredCommandCount": 28,
     "failedRequiredCommandCount": 0,
     "duplicateNamespaceCount": 13,
-    "internalPathsChecked": 2915,
+    "internalPathsChecked": 2923,
     "piiWarningCount": 0,
     "warningCount": 0,
     "errorCount": 0,
@@ -254,7 +254,7 @@
     "errors": []
   },
   "internalPathChecks": {
-    "checked": 2915,
+    "checked": 2923,
     "errors": [],
     "warnings": []
   },
