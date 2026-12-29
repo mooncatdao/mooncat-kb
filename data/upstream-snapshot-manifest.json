@@ -450,8 +450,8 @@
       "key": "rescue-mining-reviewed-source-summary",
       "localPath": "data/rescue-mining.json",
       "contentRole": "derived-review",
-      "localSha256": "e77d01750b2ab7941762df7dcb288df7d86883085ebe1759ba31d08a9065f624",
-      "localBytes": 14722,
+      "localSha256": "7bab13bbf89ab6ec798e68e59dd75afdaa3682ad608fed4d8da94a4589220347",
+      "localBytes": 16289,
       "localHistory": {
         "commit": null,
         "evidence": "This compact review is generated/curated repository data rather than an upstream snapshot."

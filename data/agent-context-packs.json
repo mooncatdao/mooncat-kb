@@ -737,11 +737,11 @@
       ],
       "sizeMetrics": {
         "fileCount": 4,
-        "estimatedByteCount": 28053,
+        "estimatedByteCount": 31603,
         "files": [
           {
             "path": "data/rescue-mining.json",
-            "bytes": 14722
+            "bytes": 16289
           },
           {
             "path": "data/protocol-constants.json",
@@ -749,7 +749,7 @@
           },
           {
             "path": "docs/rescue-mining.md",
-            "bytes": 7603
+            "bytes": 9586
           },
           {
             "path": "examples/rescue-mining.js",

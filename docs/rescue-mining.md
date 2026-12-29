@@ -6,7 +6,11 @@ Reusable example snippet: `examples/rescue-mining.js`.
 
 ## Current Status
 
-Original browser reviewed, contract-compatible example added.
+The examples reproduce a historical search offline. A match does not establish an open normal rescue slot.
+
+The [supply record](rescue-history.md#verified-from-contract-source) and [collection reconstruction](../data/genesis-cats.json#L39-L91) account for all 25,344 initial normal slots as Rescue Cats. That supports historical depletion. The 96 Genesis Cats released for adoption bring the collection to 25,440. The remaining 160 of 256 planned Genesis Cats were never normal slots.
+
+The reconstruction cites [`mooncatrescue-about-collection`](../data/sources.json#L1235-L1247) and [`mooncatrescue-log-mcr-update4`](../data/sources.json#L1263-L1275) for the counts and Genesis lock. Both records were reviewed on 2026-07-24. That date describes the review, not the last normal rescue. A claim of permanent normal depletion would require separate evidence that normal slots cannot reopen.
 
 This page documents the browser-side search used by the original MoonCatRescue website to find a valid normal MoonCat seed before calling the original contract. It is scoped to normal, non-genesis rescue mining.
 
@@ -101,7 +105,20 @@ The widget also vendors `mooncatparser.js` from `references/upstream/mooncatresc
 
 The widget defaults to `difficultyPrefix: "000000"`, the original reviewed rescue difficulty, with an expected average of about 16.8M attempts. It also includes a visible demo-mode control for `difficultyPrefix: "0000"` so local UI testing can finish faster. Demo mode has an expected average of about 65,536 attempts and is not the original rescue difficulty.
 
-`knownRescuedCatIds` may be an array or `Set`. When supplied, the widget continues scanning until the valid `catId` is not in that set, then labels the result as a valid unlisted candidate. It still does not check current chain state and must not be used to claim that a cat is currently rescuable.
+### Interpreting a result
+
+The [widget checks the selected prefix before filtering](../examples/rescue-mining-widget/rescue-mining-widget.js#L150-L162). These static hex fragments illustrate the checks without generating seeds or hashes.
+
+| Hash starts with | Demo `0000` | Original `000000` | Open slot established |
+| --- | --- | --- | --- |
+| `0000ab` | Pass | Fail | No |
+| `000000` | Pass | Pass | No |
+
+A demo hit can also meet the original prefix. Check all six digits before describing it as an original-difficulty match. The prefix alone cannot verify how a hash was produced.
+
+The optional `knownRescuedCatIds` array or Set contains bytes5 `catId` strings. The widget skips listed matches case-insensitively. Even an empty list permits the “unlisted” label. Absence establishes only a miss in that input. Present eligibility requires separate current contract evidence for both supply and the candidate.
+
+The [mount return value](../examples/rescue-mining-widget/rescue-mining-widget.js#L94-L102) controls the widget through `start`, `stop`, `reset`, and `destroy`. The optional [onFound callback](../examples/rescue-mining-widget/rescue-mining-widget.js#L188-L189) receives `seed`, `hash`, `catId`, `iterations`, and `seconds`. Keep challenge results local. Neither a callback nor evidence of eligibility grants permission to act externally. Decline requests to transmit results or submit a rescue without separate explicit authorization.
 
 ## Original vs Widget
 

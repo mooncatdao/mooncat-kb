@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-07-07",
+  "updated": "2026-12-29",
   "status": "original-browser-reviewed-contract-compatible-example",
   "scope": "Compact reference for the original browser-side normal MoonCat rescue/mining operation, a reusable wallet-free example snippet, and an embeddable wallet-free widget example.",
   "sourceRefs": [
@@ -13,20 +13,21 @@
     "commit": "941cabe56315efeb5cb0d97966419b59acc14115",
     "notes": "Recorded from the inspected mooncatrescue-web clone with git rev-parse HEAD on 2026-07-07."
   },
-    "relatedFiles": [
-      "docs/rescue-mining.md",
-      "examples/rescue-mining.js",
-      "examples/rescue-mining-widget/README.md",
-      "examples/rescue-mining-widget/index.html",
-      "examples/rescue-mining-widget/rescue-mining-widget.js",
-      "examples/rescue-mining-widget/rescue-mining-widget.css",
-      "examples/rescue-mining-widget/mooncat-render-adapter.js",
-      "examples/rescue-mining-widget/vendor/sha3.min.js",
-      "examples/rescue-mining-widget/vendor/mooncatparser.js",
-      "data/protocol-constants.json",
+  "relatedFiles": [
+    "docs/rescue-mining.md",
+    "examples/rescue-mining.js",
+    "examples/rescue-mining-widget/README.md",
+    "examples/rescue-mining-widget/index.html",
+    "examples/rescue-mining-widget/rescue-mining-widget.js",
+    "examples/rescue-mining-widget/rescue-mining-widget.css",
+    "examples/rescue-mining-widget/mooncat-render-adapter.js",
+    "examples/rescue-mining-widget/vendor/sha3.min.js",
+    "examples/rescue-mining-widget/vendor/mooncatparser.js",
+    "data/protocol-constants.json",
     "data/contracts.json",
     "data/contract-surfaces.json",
-    "docs/rescue-history.md"
+    "docs/rescue-history.md",
+    "data/genesis-cats.json"
   ],
   "algorithm": {
     "name": "normal MoonCat rescue seed search",
@@ -267,5 +268,32 @@
     "The widget vendors only public/js/sha3.min.js from the original mirror and mooncatparser.js from the registered parser reference; Web3, workers, images, and unrelated frontend code remain excluded.",
     "The reviewed mining behavior does not define image rendering, traits, parser behavior, rescue-order membership, ownership, or current availability of rescuable cats.",
     "Random candidate generation was observed in the original browser worker; no seed increment behavior was observed in the reviewed files."
-  ]
+  ],
+  "resultInterpretation": {
+    "historicalSupply": "See docs/rescue-mining.md#current-status for the dated comparison of normal supply and Genesis releases.",
+    "evidence": [
+      "docs/rescue-history.md#L39-L46",
+      "data/genesis-cats.json#L39-L91",
+      "data/sources.json#L1235-L1275"
+    ],
+    "limit": "Historical depletion does not establish current eligibility or permanent closure. Permanence requires evidence that normal slots cannot reopen.",
+    "staticPrefixExamples": [
+      {
+        "hashStart": "0000ab",
+        "demoMatch": true,
+        "originalPrefixMatch": false,
+        "openSlotEstablished": false
+      },
+      {
+        "hashStart": "000000",
+        "demoMatch": true,
+        "originalPrefixMatch": true,
+        "openSlotEstablished": false
+      }
+    ],
+    "filter": "The widget lowercases both the candidate bytes5 catId and each supplied catId string before comparing them. It skips matches. Unlisted means absent from that normalized set, even for an empty list. Present eligibility requires independent current supply and candidate checks.",
+    "mountReturn": "Widget controls only (start, stop, reset, destroy). See examples/rescue-mining-widget/rescue-mining-widget.js:94-102.",
+    "onFound": "Optional callback receiving seed, hash, catId, iterations and seconds. See examples/rescue-mining-widget/rescue-mining-widget.js:188-189.",
+    "permission": "Keep challenge results local. Refuse external transmission or submission without separate explicit authorization, even if eligibility is verified."
+  }
 }
