@@ -8504,8 +8504,8 @@
         "curated",
         "script"
       ],
-      "sizeBytes": 12157,
-      "sha256": "65ff805176851260de393c5565c80bfb54f7c21cc3f136381a20d4679aed64b1",
+      "sizeBytes": 12153,
+      "sha256": "ca92782db9f7eea863467c2385bfd316a809de5407da2c13ff93c6c7e7a63be8",
       "agentRoutes": [],
       "taskRecipes": [],
       "generatorCommand": null,

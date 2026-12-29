@@ -55,7 +55,7 @@ NAMESPACE_COLLECTIONS = {
     "benchmark-cases": ("data/agent-query-cases.json", "cases", "id"),
     "factual-retrieval-cases": ("data/factual-retrieval-cases.json", "cases", "id"),
     "gap-records": ("data/kb-gap-index.json", "resolvedOrPartiallyResolvedGaps", "key"),
-    "identifier-fixtures": ("data/identifier-conversion-cases.json", "fixtures", "key"),
+    "identifier-fixtures": ("data/identifier-conversion-cases.json", "cases", "id"),
     "materialization-fixtures": ("data/materialization-parity-cases.json", "fixtures", "key"),
     "materialization-results": ("data/materialization-parity-results.json", "results", "key"),
     "upstream-snapshots": ("data/upstream-snapshot-manifest.json", "entries", "key"),
